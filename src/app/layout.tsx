@@ -4,6 +4,7 @@ import "./globals.css";
 import { plusJakartaSans, poetsenOne } from "./fonts";
 import Footer from "@/components/footer/Footer";
 import Navbar from "@/components/navbar/Navbar";
+import Providers from "@/redux/Providers";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -29,9 +30,11 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       <body
         className={`flex min-h-full flex-col ${plusJakartaSans.variable} ${poetsenOne.variable}`}
       >
-        <Navbar />
-        {children}
-        <Footer />
+        <Providers>
+          <Navbar />
+          {children}
+          <Footer />
+        </Providers>
       </body>
     </html>
   );
