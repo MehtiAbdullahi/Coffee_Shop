@@ -2,7 +2,7 @@ import React from "react";
 import Link from "next/link";
 import ProductBox from "@/components/product-box/ProductBox";
 import Accordion from "@/components/acordion/Acordion";
-import { AccordionItem } from "@/ts-types/types";
+import { AccordionItem } from "@/types/acordion";
 import { Motions } from "@/components/motions/Motions";
 
 const accordionItems: AccordionItem[] = [
@@ -54,7 +54,6 @@ const accordionItems: AccordionItem[] = [
 ];
 
 const Product = () => {
-
   return (
     <section className="container mx-auto my-12 px-6 lg:px-12">
       <div className="flex gap-16 max-lg:flex-col">

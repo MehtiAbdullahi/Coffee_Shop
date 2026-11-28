@@ -1,6 +1,6 @@
 "use client";
 
-import { AccordionProps } from "@/ts-types/types";
+import { AccordionProps } from "@/types/acordion";
 import { useState } from "react";
 
 // Icons
@@ -33,7 +33,7 @@ export default function Accordion({ items }: AccordionProps) {
               <span className="font-semibold text-gray-800">{item.title}</span>
 
               <span className="flex h-8 w-8 cursor-pointer items-center justify-center rounded-full transition-all duration-300">
-                {openId === item.id ?  <MinusCircle /> : <PlusCircle />}
+                {openId === item.id ? <MinusCircle /> : <PlusCircle />}
               </span>
             </button>
 
