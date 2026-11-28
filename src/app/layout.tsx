@@ -2,10 +2,8 @@ import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
 import { plusJakartaSans, poetsenOne } from "./fonts";
-import Footer from "@/components/footer/Footer";
-import Navbar from "@/components/navbar/Navbar";
-import Providers from "@/redux/Providers";
 import { getSession } from "@/services/session";
+import Providers from "@/redux/Providers";
 import AuthProvider from "@/redux/AuthProvider";
 
 const geistSans = Geist({
@@ -35,11 +33,7 @@ export default async function RootLayout({ children }: LayoutProps<"/">) {
         className={`flex min-h-full flex-col ${plusJakartaSans.variable} ${poetsenOne.variable}`}
       >
         <Providers>
-          <AuthProvider initialUser={session}>
-            <Navbar/>
-            {children}
-            <Footer />
-          </AuthProvider>
+          <AuthProvider initialUser={session}>{children}</AuthProvider>
         </Providers>
       </body>
     </html>

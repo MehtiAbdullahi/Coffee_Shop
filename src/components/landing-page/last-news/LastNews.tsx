@@ -4,8 +4,8 @@ import React from "react";
 import Link from "next/link";
 import { motion, useReducedMotion } from "motion/react";
 import BlogBox from "@/components/blog-box/BlogBox";
-import { boxs } from "@/app/blog/_data/content";
 import { ArrowRight } from "lucide-react";
+import { boxs } from "@/app/(main)/blog/_data/content";
 
 const EASE = [0.22, 1, 0.36, 1] as const;
 

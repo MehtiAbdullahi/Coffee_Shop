@@ -1,6 +1,6 @@
 import React from "react";
 
-import CoffeeBeans from "../components/landing-page/coffee-beans/CoffeeBeans";
+import CoffeeBeans from "../../components/landing-page/coffee-beans/CoffeeBeans";
 import FavouriteCoffee from "@/components/landing-page/favorite-coffee/FavoriteCoffee";
 import Client from "@/components/landing-page/client/Client";
 import LastNews from "@/components/landing-page/last-news/LastNews";
