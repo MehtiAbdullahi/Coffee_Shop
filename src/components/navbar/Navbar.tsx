@@ -6,6 +6,7 @@ import NavLogo from "@/assets/icons/nav-logo.svg";
 import SearchIcon from "@/assets/icons/search.svg";
 import { LuMenu } from "react-icons/lu";
 import { LuX } from "react-icons/lu";
+import { LuLogIn } from "react-icons/lu";
 
 import { useEffect, useState } from "react";
 import { cn } from "cn";
@@ -15,6 +16,7 @@ import {
 } from "@/components/ui/motion-highlight";
 import { usePathname } from "next/navigation";
 import { Motions } from "@/components/motions/Motions";
+import { useAppSelector } from "@/hooks/redux";
 
 interface navLinksTypes {
   title: string;
@@ -33,6 +35,8 @@ const Navbar = () => {
   const [showMbMenu, setShowMbMenu] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const [hash, setHash] = useState("");
+
+  const sessionStatus = useAppSelector((state) => state.auth.status);
 
   const pathName = usePathname();
 
@@ -100,7 +104,22 @@ const Navbar = () => {
             className="flex w-full items-center justify-around"
           >
             <ul className="w-full justify-around md:flex">
-              <div className="flex w-full cursor-pointer justify-end p-5 md:hidden">
+              <div className="flex w-full cursor-pointer justify-between px-5 pt-5 pb-10 md:hidden">
+                {!sessionStatus && (
+                  <>
+                    <Link
+                      href="/sign-up"
+                      className="group md:border-primary text-primary relative inline-flex cursor-pointer items-center gap-2 overflow-hidden rounded-xl font-semibold transition-all duration-300 md:border-2 md:px-6 md:py-3 md:hover:scale-105 md:active:scale-100"
+                    >
+                      <span className="text- relative z-10">
+                        SignUp / Login
+                      </span>
+                      <LuLogIn className="relative z-10 h-5 w-5 transition-transform duration-300 md:group-hover:translate-x-1" />
+                      {/* Hover shine effect */}
+                      <span className="absolute inset-0 -translate-x-full bg-linear-to-r from-transparent via-white/20 to-transparent transition-transform duration-700 group-hover:translate-x-full" />
+                    </Link>
+                  </>
+                )}
                 <LuX size={28} onClick={() => setShowMbMenu(!showMbMenu)} />
               </div>
 
@@ -109,7 +128,6 @@ const Navbar = () => {
                   hash === href.replace("/", "") ||
                   pathName === href.replace("#", "") ||
                   href === hash;
-                console.log(isActive);
 
                 return (
                   <MotionHighlightItem key={href} value={href} asChild>
@@ -123,7 +141,7 @@ const Navbar = () => {
                     >
                       <li
                         className={cn(
-                          "md:text-primary relative z-10 py-2 max-md:hover:text-white text-center font-semibold transition duration-200 max-md:py-6",
+                          "md:text-primary relative z-10 py-2 text-center font-semibold transition duration-200 max-md:py-6 max-md:hover:text-white",
                           isActive &&
                             "max-md:bg-primary md:border-b-primary max-md:text-white md:border-b-2",
                         )}
@@ -138,33 +156,50 @@ const Navbar = () => {
           </MotionHighlight>
         </div>
         <div className="flex items-center gap-3 lg:gap-5">
-          <div
-            className={cn(
-              "border-border hidden w-full max-w-96 min-w-0 items-center justify-between rounded-3xl border bg-white px-3.5 py-1 transition duration-150 hover:border-black/50 md:flex",
-              scrolled && "bg-white/50",
-            )}
-          >
-            <input
-              type="text"
-              className="h-8 w-full truncate border-none pr-3 text-sm text-gray-500 outline-none"
+          {sessionStatus ? (
+            <>
+              <div
+                className={cn(
+                  "border-border hidden w-full max-w-96 min-w-0 items-center justify-between rounded-3xl border bg-white px-3.5 py-1 transition duration-150 hover:border-black/50 md:flex",
+                  scrolled && "bg-white/50",
+                )}
+              >
+                <input
+                  type="text"
+                  className="h-8 w-full truncate border-none pr-3 text-sm text-gray-500 outline-none"
 
-              placeholder="Search coffee..."
-            />
-            <SearchIcon />
-          </div>
-          <div
-            className={cn(
-              "border-border relative z-0 flex cursor-pointer items-center justify-center rounded-full border bg-white p-2 transition duration-150 hover:border-black/50",
-              scrolled && "bg-white/50",
-            )}
-          >
-            <Link href="/cart" className="">
-              <CartNav />
-              <span className="bg-cart-count absolute -top-1 -right-1 flex h-4 w-4 items-center justify-center rounded-full pl-px text-xs text-white">
-                0
-              </span>
-            </Link>
-          </div>
+                  placeholder="Search coffee..."
+                />
+                <SearchIcon />
+              </div>
+              <div
+                className={cn(
+                  "border-border relative z-0 flex cursor-pointer items-center justify-center rounded-full border bg-white p-2 transition duration-150 hover:border-black/50",
+                  scrolled && "bg-white/50",
+                )}
+              >
+                <Link href="/cart" className="">
+                  <CartNav />
+                  <span className="bg-cart-count absolute -top-1 -right-1 flex h-4 w-4 items-center justify-center rounded-full pl-px text-xs text-white">
+                    0
+                  </span>
+                </Link>
+              </div>
+            </>
+          ) : (
+            <>
+              <Link
+                href="/sign-up"
+                className="group md:border-primary text-primary relative inline-flex cursor-pointer items-center gap-2 overflow-hidden rounded-xl font-semibold transition-all duration-300 md:border-2 md:px-6 md:py-3 md:hover:scale-105 md:active:scale-100"
+              >
+                <span className="text- relative z-10">SignUp / Login</span>
+                <LuLogIn className="relative z-10 h-5 w-5 transition-transform duration-300 md:group-hover:translate-x-1" />
+                {/* Hover shine effect */}
+                <span className="absolute inset-0 -translate-x-full bg-linear-to-r from-transparent via-white/20 to-transparent transition-transform duration-700 group-hover:translate-x-full" />
+              </Link>
+            </>
+          )}
+
           <div
             className="cursor-pointer md:hidden"
             onClick={() => setShowMbMenu(!showMbMenu)}

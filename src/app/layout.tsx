@@ -5,6 +5,8 @@ import { plusJakartaSans, poetsenOne } from "./fonts";
 import Footer from "@/components/footer/Footer";
 import Navbar from "@/components/navbar/Navbar";
 import Providers from "@/redux/Providers";
+import { getSession } from "@/services/session";
+import AuthProvider from "@/redux/AuthProvider";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -21,7 +23,9 @@ export const metadata: Metadata = {
   description: "Coffe Shop",
 };
 
-export default function RootLayout({ children }: LayoutProps<"/">) {
+export default async function RootLayout({ children }: LayoutProps<"/">) {
+  const session = await getSession();
+
   return (
     <html
       lang="en"
@@ -31,9 +35,11 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         className={`flex min-h-full flex-col ${plusJakartaSans.variable} ${poetsenOne.variable}`}
       >
         <Providers>
-          <Navbar />
-          {children}
-          <Footer />
+          <AuthProvider initialUser={session}>
+            <Navbar/>
+            {children}
+            <Footer />
+          </AuthProvider>
         </Providers>
       </body>
     </html>
