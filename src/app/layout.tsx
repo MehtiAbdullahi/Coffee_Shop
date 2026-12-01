@@ -5,6 +5,7 @@ import { plusJakartaSans, poetsenOne } from "./fonts";
 import { getSession } from "@/services/session";
 import Providers from "@/redux/Providers";
 import AuthProvider from "@/redux/AuthProvider";
+import ScrollToTop from "@/components/scroll-to-top/ScrollToTop";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -33,7 +34,9 @@ export default async function RootLayout({ children }: LayoutProps<"/">) {
         className={`flex min-h-full flex-col ${plusJakartaSans.variable} ${poetsenOne.variable}`}
       >
         <Providers>
-          <AuthProvider initialUser={session}>{children}</AuthProvider>
+          <AuthProvider initialUser={session}>
+            <ScrollToTop />
+            {children}</AuthProvider>
         </Providers>
       </body>
     </html>

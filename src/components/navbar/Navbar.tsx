@@ -135,6 +135,7 @@ const Navbar = () => {
                 return (
                   <MotionHighlightItem key={href} value={href} asChild>
                     <Link
+                      scroll={true}
                       className="flex-1 cursor-pointer"
                       href={href}
                       onClick={() => {
