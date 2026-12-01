@@ -17,6 +17,7 @@ import {
 import { usePathname } from "next/navigation";
 import { Motions } from "@/components/motions/Motions";
 import { useAppSelector } from "@/hooks/redux";
+import LogoutBtn from "@/app/(auth)/_components/LogoutBtn";
 
 interface navLinksTypes {
   title: string;
@@ -104,8 +105,8 @@ const Navbar = () => {
             className="flex w-full items-center justify-around"
           >
             <ul className="w-full justify-around md:flex">
-              <div className="flex w-full cursor-pointer justify-between px-5 pt-5 pb-10 md:hidden">
-                {!sessionStatus && (
+              <div className="flex w-full cursor-pointer flex-row-reverse justify-between px-5 pt-5 pb-10 md:hidden">
+                {!sessionStatus ? (
                   <>
                     <Link
                       href="/sign-up"
@@ -119,6 +120,8 @@ const Navbar = () => {
                       <span className="absolute inset-0 -translate-x-full bg-linear-to-r from-transparent via-white/20 to-transparent transition-transform duration-700 group-hover:translate-x-full" />
                     </Link>
                   </>
+                ) : (
+                  <LogoutBtn />
                 )}
                 <LuX size={28} onClick={() => setShowMbMenu(!showMbMenu)} />
               </div>
@@ -184,6 +187,9 @@ const Navbar = () => {
                     0
                   </span>
                 </Link>
+              </div>
+              <div className="max-md:hidden">
+                <LogoutBtn />
               </div>
             </>
           ) : (
