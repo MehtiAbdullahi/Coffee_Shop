@@ -1,11 +1,11 @@
-import { logoutAction, logoutState } from "@/actions/auth";
+import { logoutAction, authStateType } from "@/actions/auth";
 import BtnLoader from "@/components/ui/BtnLoader";
 import React, { useActionState } from "react";
 
 // Icons
 import { TbLogout } from "react-icons/tb";
 
-const initialState: logoutState = {
+const initialState: authStateType = {
   error: null,
 };
 
