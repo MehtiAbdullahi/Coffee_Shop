@@ -4,21 +4,22 @@ import { Card3D, Card3DBody } from "../ui/card-3d";
 import Heart from "@/assets/icons/heart.svg";
 import Star from "@/assets/icons/star.svg";
 import Star1 from "@/assets/icons/star-1.svg";
+
 import Link from "next/link";
 import { Motions } from "../motions/Motions";
 
 type ProductBoxProps = {
-  src?: string;
+  thumbnail?: string;
   title?: string;
   price?: string;
-  rating?: number; // ۰ تا ۵
+  rate?: number; // ۰ تا ۵
 };
 
 const ProductBox = ({
-  src = "/images/products/coffee4.webp",
+  thumbnail = "/images/products/coffee4.webp",
   title = "Barista",
   price = "$200",
-  rating = 4,
+  rate = 4,
 }: ProductBoxProps) => {
   return (
     <Motions y={20} duration={1} amount={0.3}>
@@ -35,7 +36,7 @@ const ProductBox = ({
               {/* با هاور روی عکس: کمی جلو می‌آید و داخل قاب زوم می‌شود */}
               <div className="overflow-hidden rounded-t-xl shadow-lg transition-all duration-300 ease-out group-hover/img:translate-z-8 group-hover/img:scale-[1.03] group-hover/img:shadow-2xl">
                 <img
-                  src={src}
+                  src={thumbnail}
                   alt={title}
                   className="aspect-square w-full cursor-pointer object-cover transition-transform duration-500 ease-out group-hover/img:scale-110"
                 />
@@ -77,7 +78,7 @@ const ProductBox = ({
 
                   <div className="flex basis-[35%] justify-between">
                     {Array.from({ length: 5 }, (_, i) =>
-                      i < rating ? <Star key={i} /> : <Star1 key={i} />,
+                      i < rate ? <Star key={i} /> : <Star1 key={i} />,
                     )}
                   </div>
                 </div>

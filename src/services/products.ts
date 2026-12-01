@@ -1,5 +1,5 @@
-import { createClient } from "@/lib/supabase/client";
-import { ProductsType } from "@/types/products";
+import { createClient } from "@/lib/supabase/server";
+import type { ProductsType } from "@/types/products";
 import { cache } from "react";
 
 export const getProducts = cache(async (): Promise<ProductsType[]> => {
@@ -11,7 +11,7 @@ export const getProducts = cache(async (): Promise<ProductsType[]> => {
 
   if (error) throw new Error(error.message);
 
-  const products = (data ?? []).map((product: ProductsType) => {
+  const products = (data ?? []).map((product) => {
     const { data: thumbnailData } = supabase.storage
       .from("coffee-shop-images")
       .getPublicUrl(product.thumbnail);

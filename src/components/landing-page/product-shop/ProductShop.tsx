@@ -4,68 +4,13 @@ import React from "react";
 import { motion, MotionConfig, type Variants } from "framer-motion";
 import ProductBox from "@/components/product-box/ProductBox";
 import Link from "next/link";
+import type { ProductsType } from "@/types/products";
+
+interface productsProps {
+  products: ProductsType[];
+}
 
 const EASE = [0.22, 1, 0.36, 1] as const;
-
-// داده‌ی نمونه؛ بعداً با داده‌ی واقعی (API / Supabase) جایگزین کن
-const PRODUCTS = [
-  {
-    id: 1,
-    title: "Barista",
-    price: "$200",
-    rating: 4,
-    src: "/images/products/coffee4.webp",
-  },
-  {
-    id: 2,
-    title: "Barista",
-    price: "$200",
-    rating: 5,
-    src: "/images/products/coffee4.webp",
-  },
-  {
-    id: 3,
-    title: "Barista",
-    price: "$200",
-    rating: 4,
-    src: "/images/products/coffee4.webp",
-  },
-  {
-    id: 4,
-    title: "Barista",
-    price: "$200",
-    rating: 3,
-    src: "/images/products/coffee4.webp",
-  },
-  {
-    id: 5,
-    title: "Barista",
-    price: "$200",
-    rating: 5,
-    src: "/images/products/coffee4.webp",
-  },
-  {
-    id: 6,
-    title: "Barista",
-    price: "$200",
-    rating: 4,
-    src: "/images/products/coffee4.webp",
-  },
-  {
-    id: 7,
-    title: "Barista",
-    price: "$200",
-    rating: 4,
-    src: "/images/products/coffee4.webp",
-  },
-  {
-    id: 8,
-    title: "Barista",
-    price: "$200",
-    rating: 5,
-    src: "/images/products/coffee4.webp",
-  },
-];
 
 const TITLE = "Our Special Coffee Beans Coffee kits";
 
@@ -100,7 +45,7 @@ const gridItem: Variants = {
   },
 };
 
-const ProductShop = () => {
+const ProductShop = ({ products }: productsProps) => {
   return (
     // reducedMotion="user": برای کاربرانی که «کاهش حرکت» را فعال کرده‌اند، انیمیشن‌های حرکتی خاموش می‌شوند
     <MotionConfig reducedMotion="user">
@@ -112,11 +57,11 @@ const ProductShop = () => {
         {/* هاله‌های نور محو پشت سکشن */}
         <div
           aria-hidden="true"
-          className="bg-primary/10 pointer-events-none absolute -top-24 left-1/2 -z-10 size-[28rem] -translate-x-1/2 rounded-full blur-3xl sm:size-[40rem]"
+          className="bg-primary/10 pointer-events-none absolute -top-24 left-1/2 -z-10 size-112 -translate-x-1/2 rounded-full blur-3xl sm:size-160"
         />
         <div
           aria-hidden="true"
-          className="bg-primary/5 pointer-events-none absolute right-0 bottom-0 -z-10 size-72 translate-x-1/3 rounded-full blur-3xl sm:size-[28rem]"
+          className="bg-primary/5 pointer-events-none absolute right-0 bottom-0 -z-10 size-72 translate-x-1/3 rounded-full blur-3xl sm:size-112"
         />
 
         <div className="container mx-auto">
@@ -180,16 +125,17 @@ const ProductShop = () => {
             viewport={{ once: true, amount: 0.1 }}
             className="mt-12 grid grid-cols-1 gap-4 px-4 sm:mt-16 sm:grid-cols-2 sm:gap-6 sm:px-6 lg:mt-20 lg:grid-cols-3 xl:grid-cols-4"
           >
-            {PRODUCTS.map((p) => (
-              <motion.div key={p.id} variants={gridItem} className="min-w-0">
+            {products
+              .slice(0, 8)
+              .map(({ thumbnail, id, price, rate, title }) => (
                 <ProductBox
-                  src={p.src}
-                  title={p.title}
-                  price={p.price}
-                  rating={p.rating}
+                  key={id}
+                  thumbnail={thumbnail}
+                  title={title}
+                  price={price}
+                  rate={rate}
                 />
-              </motion.div>
-            ))}
+              ))}
           </motion.div>
 
           {/* ================= دکمه ================= */}
@@ -201,10 +147,7 @@ const ProductShop = () => {
             className="mt-12 flex justify-center px-4 sm:mt-16"
           >
             <button className="group bg-primary md:hover:shadow-primary/30 relative inline-flex cursor-pointer items-center gap-2 overflow-hidden rounded-2xl px-6 py-3 font-semibold text-white transition-all duration-300 active:scale-[0.98] sm:px-8 sm:py-4 md:hover:shadow-xl">
-              <Link
-                className="relative z-10 text-sm md:text-xl"
-                href="/shop"
-              >
+              <Link className="relative z-10 text-sm md:text-xl" href="/shop">
                 View All Product
               </Link>
 

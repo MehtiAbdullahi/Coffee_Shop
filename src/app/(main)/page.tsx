@@ -7,15 +7,18 @@ import LastNews from "@/components/landing-page/last-news/LastNews";
 import Hero from "@/components/landing-page/hero/Hero";
 import Gallery from "@/components/landing-page/gallery/Gallery";
 import ProductShop from "@/components/landing-page/product-shop/ProductShop";
+import { getProducts } from "@/services/products";
 
-const HeroPage = () => {
+const HeroPage = async () => {
+  const products = await getProducts();
+
   return (
     <>
       <main>
         <Hero />
         <CoffeeBeans />
         <FavouriteCoffee />
-        <ProductShop />
+        <ProductShop products={products} />
         <Client />
         <Gallery />
         <LastNews />
