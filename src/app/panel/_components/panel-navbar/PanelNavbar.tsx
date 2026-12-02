@@ -8,13 +8,13 @@ import Link from "next/link";
 
 const PanelNavbar = () => {
   return (
-    <nav className="border-border mx-12 my-6 border-b-2 pb-4">
-      <div className="flex items-center justify-between">
+    <nav className="border-border md:mx-12 mx-3 my-6 border-b-2 pb-4">
+      <div className="flex items-center justify-between gap-4">
         <div className="">
           <Breadcrumb />
         </div>
-        <div className="flex items-center gap-4">
-          <div className="border-border hover:border-primary/50 flex max-w-70 min-w-0 items-center gap-2 rounded-full border bg-white px-3 py-2 transition">
+        <div className="flex items-center md:gap-4 gap-2">
+          <div className="border-border hover:border-primary/50 flex max-w-70 min-w-0 max-sm:hidden items-center gap-2 rounded-full border bg-white px-3 py-2 transition">
             <input
               type="text"
               className="text-primary w-full min-w-0 border-none outline-none"
@@ -31,7 +31,7 @@ const PanelNavbar = () => {
               <img
                 src="/images/personal/personal.webp"
                 alt=""
-                className="h-10 w-10"
+                className="max-h-10 min-h-10 max-w-10 min-w-10"
               />
             </Link>
           </div>
