@@ -16,6 +16,13 @@
   --color-border-2: #e3e7e8;
   --color-products-bg: #fefdff;
   --color-client-overlay: #311103;
+  --color-profit: #84cc16;
+  --color-loss: #dc2626;
+  --color-5d87ff: #5d87ff;
+  --color-13deb9: #13deb9;
+  --color-ffae1f: #ffae1f;
+  --color-ffae1f: #ffae1f;
+  --color-ffae1f: #ffae1f;
 
   --color-linear-first: #b5b5b56e;
   --color-linear-second: #b5b5b569;
@@ -38,6 +45,30 @@
     ease-in-out;
   --animate-animated-testimonials-word: animated-testimonials-word 200ms
     ease-in-out calc(var(--animated-testimonials-word, 0) * 20ms) both;
+}
+
+@layer components {
+  .sales-status__pending {
+    @apply rounded-md bg-[#f6c500]/15 px-2 py-1 text-[#f6c500] w-full;
+  }
+  .sales-status__refund {
+    @apply rounded-md bg-[#999fa5]/15 px-2 py-1 text-[#999fa5] w-full;
+  }
+  .sales-status__abandoned {
+    @apply rounded-md bg-[#00e0ff]/15 px-2 py-1 text-[#00e0ff] w-full;
+  }
+  .sales-status__new {
+    @apply rounded-md bg-[#d61ef3]/15 px-2 py-1 text-[#d61ef3] w-full;
+  }
+  .sales-status__successful {
+    @apply rounded-md bg-[#17c653]/15 px-2 py-1 text-[#17c653] w-full;
+  }
+  .sales-status__rejected {
+    @apply rounded-md bg-[#f8285a]/15 px-2 py-1 text-[#f8285a] w-full;
+  }
+  .sales-status__requested {
+    @apply rounded-md bg-[#0075ff]/15 px-2 py-1 text-[#0075ff] w-full;
+  }
 }
 
 @keyframes animated-testimonials-in {
