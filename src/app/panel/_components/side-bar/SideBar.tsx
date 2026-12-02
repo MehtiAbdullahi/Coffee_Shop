@@ -1,0 +1,128 @@
+"use client";
+
+import React, { useState } from "react";
+
+// Icons
+import NavLogo from "@/assets/icons/nav-logo.svg";
+import Activity from "@/assets/icons/activity.svg";
+import { CiSearch } from "react-icons/ci";
+import { MdKeyboardArrowDown } from "react-icons/md";
+import { PiSignOutFill } from "react-icons/pi";
+import { LuSquareArrowLeft } from "react-icons/lu";
+
+import { cn } from "cn";
+import Link from "next/link";
+import { sidebarItems } from "../../_data";
+
+const SideBar = () => {
+  const [showSubmenu, setShowSubmenu] = useState(0);
+  const [showSidebar, setShowSidebar] = useState(false);
+
+  return (
+    <div
+      className={cn(
+        "relative flex basis-[18%] items-center",
+        showSidebar && "invisible w-0 basis-0",
+      )}
+    >
+      <div className="flex h-screen max-h-screen flex-col gap-4 overflow-y-auto px-6 py-4">
+        <div className="flex items-center justify-center lg:gap-2">
+          <NavLogo />
+          <span className="coffee-logo font-PoetsenOne text-2xl font-normal tracking-wide lg:text-3xl xl:text-4xl">
+            Cof<span>fee</span>
+          </span>
+        </div>
+        <div className="flex justify-center">
+          <div className="border-primary/30 hover:border-primary/70 flex min-w-0 items-center justify-between gap-2 rounded-lg border bg-white px-2 py-1 transition duration-150">
+            <CiSearch size={20} className="text-primary cursor-pointer" />
+            <input
+              type="text"
+              className="h-8 w-full truncate border-none pr-3 text-sm text-gray-500 outline-none"
+
+              placeholder="Search..."
+            />
+          </div>
+        </div>
+        <div className="my-4 flex flex-col gap-4">
+          <div className="flex items-center gap-2 font-semibold">
+            <Activity className="[&_path]:stroke-primary" />
+            <Link href="/panel/dashboard">Dashboard</Link>
+          </div>
+          {sidebarItems.map(({ id, links, title, Icon, href }) =>
+            links ? (
+              <div className="" key={id}>
+                <div
+                  onClick={() =>
+                    setShowSubmenu((prev) => (prev === 0 ? id : 0))
+                  }
+                  className="flex cursor-pointer items-center justify-between rounded-lg p-2 transition hover:bg-black/5 [&_div]:flex [&_div]:items-center [&_div]:gap-2"
+                >
+                  <div className="[&_path]:stroke-primary font-semibold">
+                    <Icon />
+                    {title}
+                  </div>
+                  {links && <MdKeyboardArrowDown />}
+                </div>
+                <ul
+                  className={cn(
+                    "[&>li]:hover:bg-primary/20 flex max-h-0 -translate-y-2 flex-col overflow-hidden opacity-0 transition-all duration-250 ease-in-out [&>li]:cursor-pointer [&>li]:rounded-lg [&>li]:px-4 [&>li]:py-2 [&>li]:text-sm [&>li]:font-medium [&>li]:transition",
+                    showSubmenu === id && "max-h-125 translate-y-0 opacity-100",
+                  )}
+                >
+                  {links?.map(({ id, text, href }) => (
+                    <li key={id} className={cn("flex items-center gap-2", "")}>
+                      <span className="mb-0.5">•</span>
+                      <Link href={href}>{text}</Link>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            ) : (
+              <Link
+                href={href as string}
+                key={id}
+                className="rounded-lg p-2 transition hover:bg-black/5"
+              >
+                <div className="[&_path]:stroke-primary flex items-center gap-2 font-semibold">
+                  <Icon />
+                  {title}
+                </div>
+              </Link>
+            ),
+          )}
+        </div>
+        <Link href="/panel/profile">
+          <div className="border-border flex items-center justify-around gap-2 rounded-md border p-2">
+            <img
+              src="/images/personal/personal.webp"
+              alt="profile-img"
+              className="h-10 w-10"
+            />
+            <div className="">
+              <h3 className="text-sm font-semibold">Mahdi</h3>
+              <span className="text-sm">example@gmail.com</span>
+            </div>
+            <button className="cursor-pointer">
+              <PiSignOutFill size={20} />
+            </button>
+          </div>
+        </Link>
+      </div>
+
+      <div
+        className="bg-border/50 hover:bg-border group relative h-screen w-0.5 cursor-e-resize transition hover:w-1"
+        onClick={() => setShowSidebar(!showSidebar)}
+      >
+        <LuSquareArrowLeft
+          className={cn(
+            "bg-bg-primary invisible absolute -right-2.5 my-50 cursor-pointer stroke-black/50 transition group-hover:visible hover:scale-105",
+            showSidebar && "visible left-0 -ml-12 rotate-180",
+          )}
+          size={25}
+        />
+      </div>
+    </div>
+  );
+};
+
+export default SideBar;
