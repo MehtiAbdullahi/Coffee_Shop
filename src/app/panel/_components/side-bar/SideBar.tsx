@@ -7,7 +7,6 @@ import NavLogo from "@/assets/icons/nav-logo.svg";
 import Activity from "@/assets/icons/activity.svg";
 import { CiSearch } from "react-icons/ci";
 import { MdKeyboardArrowDown } from "react-icons/md";
-import { PiSignOutFill } from "react-icons/pi";
 import { LuSquareArrowLeft } from "react-icons/lu";
 
 import { cn } from "cn";
@@ -21,11 +20,11 @@ const SideBar = () => {
   return (
     <div
       className={cn(
-        "relative flex basis-[18%] items-center",
+        "relative flex basis-[18%]",
         showSidebar && "invisible w-0 basis-0",
       )}
     >
-      <div className="flex h-screen max-h-screen flex-col gap-4 overflow-y-auto px-6 py-4">
+      <div className="flex h-screen flex-col gap-4 overflow-y-auto px-6 py-4">
         <div className="flex items-center justify-center lg:gap-2">
           <NavLogo />
           <span className="coffee-logo font-PoetsenOne text-2xl font-normal tracking-wide lg:text-3xl xl:text-4xl">
@@ -91,22 +90,28 @@ const SideBar = () => {
             ),
           )}
         </div>
-        <Link href="/panel/profile">
-          <div className="border-border flex items-center justify-around gap-2 rounded-md border p-2">
+        <div className="border-border w-full min-w-0 rounded-md border bg-white p-2 transition-colors hover:bg-gray-50">
+          <Link
+            href="/panel/profile"
+            className="flex w-full min-w-0 items-center gap-3"
+          >
             <img
               src="/images/personal/personal.webp"
-              alt="profile-img"
-              className="h-10 w-10"
+              alt="Profile"
+              className="h-10 w-10 shrink-0 rounded-full object-cover"
             />
-            <div className="">
-              <h3 className="text-sm font-semibold">Mahdi</h3>
-              <span className="text-sm">example@gmail.com</span>
+
+            <div className="min-w-0 flex-1">
+              <h3 className="truncate text-sm font-semibold text-gray-900">
+                Mahdi
+              </h3>
+
+              <span className="block truncate text-xs text-gray-500">
+                example@gmail.com
+              </span>
             </div>
-            <button className="cursor-pointer">
-              <PiSignOutFill size={20} />
-            </button>
-          </div>
-        </Link>
+          </Link>
+        </div>
       </div>
 
       <div
