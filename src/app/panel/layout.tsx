@@ -8,14 +8,16 @@ export default function DashboardLayout({
 }) {
   return (
     <>
-      <div className="flex justify-between">
-        <SideBar />
-        <div className="w-full">
-          <div className="">
-            <PanelNavbar />
-          </div>
-          <div className="px-4">{children}</div>
+      <div className="flex h-screen overflow-hidden">
+        <div className="">
+          <SideBar />
         </div>
+        <main className="flex min-w-0 flex-1 flex-col overflow-hidden">
+          <PanelNavbar />
+          <section className="min-h-0 flex-1 overflow-y-auto p-4">
+            {children}
+          </section>
+        </main>
       </div>
     </>
   );

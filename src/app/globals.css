@@ -49,25 +49,25 @@
 
 @layer components {
   .sales-status__pending {
-    @apply rounded-md bg-[#f6c500]/15 px-2 py-1 text-[#f6c500] w-full;
+    @apply rounded-md bg-[#f6c500]/15 px-2 py-1 text-[#f6c500] md:w-full;
   }
   .sales-status__refund {
-    @apply rounded-md bg-[#999fa5]/15 px-2 py-1 text-[#999fa5] w-full;
+    @apply rounded-md bg-[#999fa5]/15 px-2 py-1 text-[#999fa5] md:w-full;
   }
   .sales-status__abandoned {
-    @apply rounded-md bg-[#00e0ff]/15 px-2 py-1 text-[#00e0ff] w-full;
+    @apply rounded-md bg-[#00e0ff]/15 px-2 py-1 text-[#00e0ff] md:w-full;
   }
   .sales-status__new {
-    @apply rounded-md bg-[#d61ef3]/15 px-2 py-1 text-[#d61ef3] w-full;
+    @apply rounded-md bg-[#d61ef3]/15 px-2 py-1 text-[#d61ef3] md:w-full;
   }
   .sales-status__successful {
-    @apply rounded-md bg-[#17c653]/15 px-2 py-1 text-[#17c653] w-full;
+    @apply rounded-md bg-[#17c653]/15 px-2 py-1 text-[#17c653] md:w-full;
   }
   .sales-status__rejected {
-    @apply rounded-md bg-[#f8285a]/15 px-2 py-1 text-[#f8285a] w-full;
+    @apply rounded-md bg-[#f8285a]/15 px-2 py-1 text-[#f8285a] md:w-full;
   }
   .sales-status__requested {
-    @apply rounded-md bg-[#0075ff]/15 px-2 py-1 text-[#0075ff] w-full;
+    @apply rounded-md bg-[#0075ff]/15 px-2 py-1 text-[#0075ff] md:w-full;
   }
 }
 
