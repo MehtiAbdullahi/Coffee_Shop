@@ -18,6 +18,7 @@ import { usePathname } from "next/navigation";
 import { Motions } from "@/components/motions/Motions";
 import { useAppSelector } from "@/hooks/redux";
 import LogoutBtn from "@/app/(auth)/_components/LogoutBtn";
+import { TbLayoutDashboard, TbMenu2 } from "react-icons/tb";
 
 interface navLinksTypes {
   title: string;
@@ -74,7 +75,7 @@ const Navbar = () => {
         ease="soft"
         duration={1}
         classMotion={cn(
-          "mt-5 flex items-center justify-between px-5 py-2 [&>div]:flex [&>div]:items-center",
+          "mt-5 flex items-center justify-between py-2 lg:px-5 [&>div]:flex [&>div]:items-center",
           scrolled &&
             "fixed right-0 left-0 z-20 mx-6 rounded-full shadow-sm shadow-black/10 backdrop-blur-sm xl:mx-48",
         )}
@@ -87,7 +88,7 @@ const Navbar = () => {
         </div>
         <div
           className={cn(
-            "absolute inset-x-0 top-0 z-10 flex items-center justify-center py-3 transition-all duration-300",
+            "absolute inset-x-0 top-0 z-10 flex items-center justify-center py-3 transition-all duration-300 max-lg:mx-4",
 
             "bg-white shadow-md shadow-black/5",
 
@@ -121,7 +122,16 @@ const Navbar = () => {
                     </Link>
                   </>
                 ) : (
-                  <LogoutBtn />
+                  <div className="flex gap-2">
+                    <Link
+                      href="/panel"
+                      className="bg-primary flex items-center gap-2 rounded-md px-3 py-2 text-sm text-white shadow-md transition-all hover:scale-105 hover:shadow-lg"
+                    >
+                      <TbLayoutDashboard size={18} />
+                      Dashboard
+                    </Link>
+                    <LogoutBtn />
+                  </div>
                 )}
                 <LuX size={28} onClick={() => setShowMbMenu(!showMbMenu)} />
               </div>
@@ -146,8 +156,11 @@ const Navbar = () => {
                       <li
                         className={cn(
                           "md:text-primary relative z-10 py-2 text-center font-semibold transition duration-200 max-md:py-6 max-md:hover:text-white",
-                          isActive &&
-                            "max-md:bg-primary md:border-b-primary max-md:text-white md:border-b-2",
+                          scrolled && "text-black!",
+                          isActive && scrolled
+                            ? "max-md:bg-black max-md:text-white md:border-b-2 md:border-b-black"
+                            : isActive &&
+                                "max-md:bg-primary md:border-b-primary max-md:text-white md:border-b-2",
                         )}
                       >
                         {title}
@@ -164,13 +177,13 @@ const Navbar = () => {
             <>
               <div
                 className={cn(
-                  "border-border hidden w-full max-w-96 min-w-0 items-center justify-between rounded-3xl border bg-white px-3.5 py-1 transition duration-150 hover:border-black/50 md:flex",
-                  scrolled && "bg-white/50",
+                  "border-primary/10 hover:border-primary hidden w-full max-w-96 min-w-0 items-center justify-between rounded-3xl border px-3.5 py-1 transition duration-150 md:flex",
+                  scrolled && "bg-white",
                 )}
               >
                 <input
                   type="text"
-                  className="h-8 w-full truncate border-none pr-3 text-sm text-gray-500 outline-none"
+                  className="text-primary h-8 w-full truncate border-none text-sm outline-none"
 
                   placeholder="Search coffee..."
                 />
@@ -178,8 +191,8 @@ const Navbar = () => {
               </div>
               <div
                 className={cn(
-                  "border-border relative z-0 flex cursor-pointer items-center justify-center rounded-full border bg-white p-2 transition duration-150 hover:border-black/50",
-                  scrolled && "bg-white/50",
+                  "border-primary/0 hover:border-primary relative z-0 flex cursor-pointer items-center justify-center rounded-full border p-2 transition duration-150",
+                  scrolled && "bg-white",
                 )}
               >
                 <Link href="/cart" className="">
@@ -189,8 +202,34 @@ const Navbar = () => {
                   </span>
                 </Link>
               </div>
-              <div className="max-md:hidden">
-                <LogoutBtn />
+              <div className="group relative max-md:hidden">
+                {/* Main Menu Icon */}
+                <button
+                  type="button"
+                  className={cn(
+                    "border-primary/0 hover:border-primary flex cursor-pointer items-center justify-center rounded-md border p-2 text-white transition-all hover:scale-105",
+                    scrolled && "bg-white",
+                  )}
+                >
+                  <TbMenu2 size={22} className="text-primary" />
+                </button>
+
+                {/* Dropdown Menu */}
+                <div className="invisible absolute top-full right-0 z-50 flex min-w-36 translate-y-2 gap-2 pt-3 opacity-0 transition-all duration-200 group-hover:visible group-hover:translate-y-0 group-hover:opacity-100">
+                  {/* Dashboard */}
+                  <Link
+                    href="/panel"
+                    className="bg-primary group hover:shadow-primary/50 relative flex w-full cursor-pointer items-center gap-2 rounded-md p-2 text-sm text-nowrap text-white transition-all hover:scale-105 hover:shadow-md active:scale-100"
+                  >
+                    Dashboard
+                    <TbLayoutDashboard size={18} />
+                  </Link>
+
+                  {/* Logout */}
+                  <div className="[&_button]:w-full [&_button]:justify-start [&_button]:gap-2 [&_button]:px-3">
+                    <LogoutBtn />
+                  </div>
+                </div>
               </div>
             </>
           ) : (
