@@ -32,3 +32,9 @@ export const poetsenOne = localFont({
   variable: "--font-poetsen-one",
   display: "swap",
 });
+
+export const GavencyFreeRegular = localFont({
+  src: "../assets/fonts/Gavency-Free-Regular.woff2",
+  variable: "--font-Gavency-Free",
+  display: "swap",
+});
