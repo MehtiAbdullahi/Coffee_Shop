@@ -2,14 +2,12 @@ import React from "react";
 
 // Icons
 import { IoIosArrowDown } from "react-icons/io";
-import Cart from "@/assets/icons/cart.svg";
-import Svg1 from "@/assets/icons/SVG-1.svg";
-import Svg2 from "@/assets/icons/SVG-2.svg";
-import Svg3 from "@/assets/icons/SVG-3.svg";
 import { CiSearch } from "react-icons/ci";
 import { LuSquareArrowLeft } from "react-icons/lu";
 
-import { PaymentGateways, sales } from "./_data";
+import { dashboardCards, PaymentGateways, sales } from "./_data";
+import StatisticsCard from "./_components/StatisticsCard";
+import { Motions } from "@/components/motions/Motions";
 
 const page = () => {
   return (
@@ -21,69 +19,12 @@ const page = () => {
         </div>
       </div>
       <div className="my-12 flex flex-wrap items-center justify-between gap-6 [&>div]:flex [&>div]:flex-1 [&>div]:flex-col [&>div]:gap-6">
-        <div className="relative">
-          <div className="border-border relative z-10 flex h-42 cursor-pointer flex-col justify-around gap-6 rounded-lg border bg-white p-4 shadow-md shadow-black/5 transition hover:scale-105 hover:border-green-400 hover:shadow-md hover:shadow-green-300/20">
-            <div className="flex items-center justify-between">
-              <Cart className="[&_path]:stroke-blue-600" />
-              <h3 className="bg-profit flex items-center gap-1 rounded-full px-2 py-1 text-sm text-white">
-                33% <IoIosArrowDown className="rotate-180" />
-              </h3>
-            </div>
-            <div className="flex flex-col text-nowrap">
-              <span className="text-primary text-3xl font-semibold">4.710</span>
-              Completed orders
-            </div>
-          </div>
-          <div className="border-border absolute right-5 -bottom-4 left-5 z-0 h-7 rounded-lg border bg-white"></div>
-        </div>
-        <div className="relative">
-          <div className="border-border hover:border-loss hover:shadow-loss/20 relative z-10 flex h-42 cursor-pointer flex-col justify-around gap-6 rounded-lg border bg-white p-4 shadow-md shadow-black/5 transition hover:scale-105 hover:shadow-md">
-            <div className="flex items-center justify-between">
-              <Svg1 />
-              <span className="bg-loss flex items-center gap-1 rounded-full px-2 py-1 text-sm text-white">
-                2% <IoIosArrowDown className="rotate" />
-              </span>
-            </div>
-            <div className="flex flex-col text-nowrap">
-              <span className="text-primary text-3xl font-semibold">3</span>
-              Pending Orders
-            </div>
-          </div>
-          <div className="border-border absolute right-5 -bottom-4 left-5 z-0 h-7 rounded-lg border bg-white"></div>
-        </div>
-        <div className="relative">
-          <div className="border-border relative z-10 flex h-42 cursor-pointer flex-col justify-around gap-6 rounded-lg border bg-white p-4 shadow-md shadow-black/5 transition hover:scale-105 hover:border-green-400 hover:shadow-md hover:shadow-green-300/20">
-            <div className="flex items-center justify-between">
-              <Svg2 />
-              <span className="bg-profit flex items-center gap-1 rounded-full px-2 py-1 text-sm text-white">
-                12% <IoIosArrowDown className="rotate-180" />
-              </span>
-            </div>
-            <div className="flex flex-col text-nowrap">
-              <span className="text-primary text-3xl font-semibold">256</span>
-              Total Products
-            </div>
-          </div>
-          <div className="border-border absolute right-5 -bottom-4 left-5 z-0 h-7 rounded-lg border bg-white"></div>
-        </div>
-        <div className="relative">
-          <div className="border-border relative z-10 flex h-42 cursor-pointer flex-col justify-around gap-6 rounded-lg border bg-white p-4 shadow-md shadow-black/5 transition hover:scale-105 hover:border-green-400 hover:shadow-md hover:shadow-green-300/20">
-            <div className="flex items-center justify-between">
-              <Svg3 />
-              <span className="bg-profit flex items-center gap-1 rounded-full px-2 py-1 text-sm text-white">
-                22% <IoIosArrowDown className="rotate-180" />
-              </span>
-            </div>
-            <div className="flex flex-col text-nowrap">
-              <span className="text-primary text-3xl font-semibold">152$</span>
-              Sales
-            </div>
-          </div>
-          <div className="border-border absolute right-5 -bottom-4 left-5 z-0 h-7 rounded-lg border bg-white"></div>
-        </div>
+        {dashboardCards.map((card) => (
+          <StatisticsCard props={card} key={card.id} />
+        ))}
       </div>
       <div className="flex flex-col justify-between gap-4 xl:flex-row">
-        <div className="border-border basis-[30%] rounded-lg border bg-white p-5">
+        <Motions ease="soft" x={-20} classMotion="border-border basis-[30%] rounded-lg border bg-white p-5">
           <div className="">
             <h3 className="text-primary text-xl font-semibold">
               Payment Gateways
@@ -123,8 +64,9 @@ const page = () => {
               View all transactions
             </button>
           </div>
-        </div>
-        <div className="border-border basis-[67%] rounded-lg border bg-white p-5">
+        </Motions>
+
+        <Motions ease="soft" x={20} classMotion="border-border basis-[67%] rounded-lg border bg-white p-5">
           <div className="flex flex-wrap items-center justify-center gap-2 max-md:gap-8 md:justify-between">
             <div className="">
               <h3 className="text-primary text-xl font-semibold">
@@ -196,7 +138,7 @@ const page = () => {
               </div>
             </div>
           </div>
-        </div>
+        </Motions>
       </div>
     </section>
   );

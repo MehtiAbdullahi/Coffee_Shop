@@ -1,7 +1,20 @@
 import IconWallet from "@/assets/icons/icon-wallet.svg";
 import IconPaypal from "@/assets/icons/icon-paypal2.svg";
 import IconCreditCard from "@/assets/icons/icon-credit-card.svg";
+import Cart from "@/assets/icons/cart.svg";
+import Svg1 from "@/assets/icons/SVG-1.svg";
+import Svg2 from "@/assets/icons/SVG-2.svg";
+import Svg3 from "@/assets/icons/SVG-3.svg";
 
+export type DashboardCard = {
+  id: number;
+  Icon: React.ElementType;
+  value: string;
+  title: string;
+  percentage: string;
+  status: "profit" | "loss";
+  iconColor?: string;
+};
 interface PaymentGatewaysType {
   id: number;
   title: string;
@@ -128,5 +141,41 @@ export const sales: Sale[] = [
     total: "$5.50",
     created_at: "1 hour ago",
     status: "requested",
+  },
+];
+
+export const dashboardCards: DashboardCard[] = [
+  {
+    id: 1,
+    Icon: Cart,
+    value: "4.710",
+    title: "Completed orders",
+    percentage: "33",
+    status: "profit",
+    iconColor: "[&_path]:stroke-blue-600",
+  },
+  {
+    id: 2,
+    Icon: Svg1,
+    value: "3",
+    title: "Pending Orders",
+    percentage: "2",
+    status: "loss",
+  },
+  {
+    id: 3,
+    Icon: Svg2,
+    value: "256",
+    title: "Total Products",
+    percentage: "12",
+    status: "profit",
+  },
+  {
+    id: 4,
+    Icon: Svg3,
+    value: "152$",
+    title: "Sales",
+    percentage: "22",
+    status: "profit",
   },
 ];
