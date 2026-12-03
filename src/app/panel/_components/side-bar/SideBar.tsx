@@ -12,6 +12,7 @@ import { LuSquareArrowLeft } from "react-icons/lu";
 import { cn } from "cn";
 import Link from "next/link";
 import { sidebarItems } from "../../_data";
+import { Motions } from "@/components/motions/Motions";
 
 const SideBar = () => {
   const [showSubmenu, setShowSubmenu] = useState<number[]>([]);
@@ -26,7 +27,11 @@ const SideBar = () => {
             "max-lg:visible max-lg:fixed max-lg:z-30 max-lg:w-auto max-lg:basis-[18%] lg:invisible lg:w-0 lg:basis-0",
         )}
       >
-        <div className="flex h-screen flex-col gap-4 overflow-y-auto px-6 py-4">
+        <Motions
+          x={-20}
+          ease="soft"
+          classMotion="flex h-screen flex-col gap-4 overflow-y-auto px-6 py-4"
+        >
           <div className="flex items-center justify-center lg:gap-2">
             <NavLogo />
             <span className="coffee-logo font-PoetsenOne text-2xl font-normal tracking-wide lg:text-3xl xl:text-4xl">
@@ -122,8 +127,7 @@ const SideBar = () => {
               </div>
             </Link>
           </div>
-        </div>
-
+        </Motions>
         <div
           className="bg-border/50 hover:bg-border group relative h-screen w-0.5 cursor-e-resize transition hover:w-1"
           onClick={() => setShowSidebar(!showSidebar)}
