@@ -1,6 +1,7 @@
 import ShoppingCart from "@/assets/icons/shopping-cart-02.svg";
 import ShoppingBag from "@/assets/icons/shopping-bag.svg";
 import Settings from "@/assets/icons/settings.svg";
+import User from "@/assets/icons/user.svg";
 
 interface linksType {
   id: number;
@@ -53,6 +54,23 @@ export const sidebarItems: sidebarItemsType[] = [
   },
   {
     id: 3,
+    title: "User",
+    Icon: User,
+    links: [
+      {
+        id: 1,
+        text: "User List",
+        href: "/panel/user-list",
+      },
+      {
+        id: 2,
+        text: "Add New User",
+        href: "/panel/add-new-user",
+      },
+    ],
+  },
+  {
+    id: 4,
     title: "Setting",
     Icon: Settings,
     href: "/panel/setting",
