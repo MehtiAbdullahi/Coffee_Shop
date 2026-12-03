@@ -14,7 +14,7 @@ import Link from "next/link";
 import { sidebarItems } from "../../_data";
 
 const SideBar = () => {
-  const [showSubmenu, setShowSubmenu] = useState(0);
+  const [showSubmenu, setShowSubmenu] = useState<number[]>([]);
   const [showSidebar, setShowSidebar] = useState(false);
 
   return (
@@ -54,7 +54,11 @@ const SideBar = () => {
                 <div className="" key={id}>
                   <div
                     onClick={() =>
-                      setShowSubmenu((prev) => (prev === 0 ? id : 0))
+                      setShowSubmenu((prev) =>
+                        prev.includes(id)
+                          ? prev.filter((item) => item !== id)
+                          : [...prev, id],
+                      )
                     }
                     className="flex cursor-pointer items-center justify-between rounded-lg p-2 transition hover:bg-black/5 [&_div]:flex [&_div]:items-center [&_div]:gap-2"
                   >
@@ -67,7 +71,7 @@ const SideBar = () => {
                   <ul
                     className={cn(
                       "[&>li]:hover:bg-primary/20 flex max-h-0 -translate-y-2 flex-col overflow-hidden opacity-0 transition-all duration-250 ease-in-out [&>li]:cursor-pointer [&>li]:rounded-lg [&>li]:px-4 [&>li]:py-2 [&>li]:text-sm [&>li]:font-medium [&>li]:transition",
-                      showSubmenu === id &&
+                      showSubmenu.includes(id) &&
                         "max-h-125 translate-y-0 opacity-100",
                     )}
                   >
