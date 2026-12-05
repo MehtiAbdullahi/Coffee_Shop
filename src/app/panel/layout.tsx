@@ -1,11 +1,17 @@
+import { redirect } from "next/navigation";
 import PanelNavbar from "./_components/panel-navbar/PanelNavbar";
+import AccessToDashboard from "./_components/RouteGard";
 import SideBar from "./_components/side-bar/SideBar";
 
-export default function DashboardLayout({
+export default async function DashboardLayout({
   children,
 }: {
   children: React.ReactNode;
 }) {
+  const isAccess = await AccessToDashboard();
+
+  if (!isAccess) redirect("/not-access");
+
   return (
     <>
       <div className="flex h-screen overflow-hidden">
