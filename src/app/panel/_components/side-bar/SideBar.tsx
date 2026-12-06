@@ -92,6 +92,7 @@ const SideBar = () => {
                           className={cn(
                             "flex items-center gap-2",
                             isActive && "bg-primary text-white",
+                            !href && "line-through bg-transparent text-primary"
                           )}
                         >
                           <span className="mb-0.5">•</span>

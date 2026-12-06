@@ -26,12 +26,14 @@ export const sidebarItems: sidebarItemsType[] = [
       {
         id: 1,
         text: "Transaction",
-        href: "/panel/transaction",
+        href: "",
+        // /panel/transaction
       },
       {
         id: 2,
         text: "New Order",
-        href: "/panel/new-Order",
+        href: "",
+        // /panel/new-Order
       },
     ],
   },
@@ -60,12 +62,14 @@ export const sidebarItems: sidebarItemsType[] = [
       {
         id: 1,
         text: "User List",
-        href: "/panel/user-list",
+        href: "",
+        // /panel/user-list
       },
       {
         id: 2,
         text: "Add New User",
-        href: "/panel/add-new-user",
+        href: "",
+        // /panel/add-new-user
       },
     ],
   },
@@ -73,6 +77,7 @@ export const sidebarItems: sidebarItemsType[] = [
     id: 4,
     title: "Setting",
     Icon: Settings,
-    href: "/panel/setting",
+    href: "",
+    // /panel/setting
   },
 ];
