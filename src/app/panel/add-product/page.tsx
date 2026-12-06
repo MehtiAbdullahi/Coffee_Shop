@@ -27,15 +27,15 @@ const AddProduct = () => {
 
   return (
     <section className="container mx-auto max-w-[1800px] px-2 md:px-8 lg:px-12">
-      <h1 className="text-3xl font-bold">Add Product</h1>
+      <h1 className="text-2xl font-bold md:text-3xl">Add Product</h1>
       <div className="">
         <div className="mt-12 mb-24 flex items-center">
           <MotionHighlight
             hover
-            highlightClassName="rounded-none md:bg-transparent bg-primary border-b-2 border-b-5d87ff"
+            highlightClassName="rounded-none border-b-2 border-b-5d87ff"
             className="flex w-full items-center justify-around"
           >
-            <ul className="w-full justify-around md:flex">
+            <ul className="flex w-full flex-wrap justify-around gap-2">
               {tabsItem.map((t) => {
                 return (
                   <MotionHighlightItem key={t} value={t} asChild>

@@ -48,171 +48,183 @@ export default function RichTextEditor({
     <div className="overflow-hidden rounded-lg border border-gray-300 bg-white">
       {/* Toolbar */}
 
-      <div className="flex flex-wrap justify-between items-center gap-1 border-b bg-gray-50 p-2">
-        <button
-          type="button"
-          className={buttonClass(editor.isActive("bold"))}
-          onClick={() => editor.chain().focus().toggleBold().run()}
-        >
-          <b>B</b>
-        </button>
-
-        <button
-          type="button"
-          className={buttonClass(editor.isActive("italic"))}
-          onClick={() => editor.chain().focus().toggleItalic().run()}
-        >
-          <i>I</i>
-        </button>
-
-        <button
-          type="button"
-          className={buttonClass(editor.isActive("underline"))}
-          onClick={() => editor.chain().focus().toggleUnderline().run()}
-        >
-          <u>U</u>
-        </button>
-
-        <button
-          type="button"
-          className={buttonClass(editor.isActive("strike"))}
-          onClick={() => editor.chain().focus().toggleStrike().run()}
-        >
-          <s>S</s>
-        </button>
-
-        <span className="mx-1 h-6 w-px bg-gray-300" />
-
-        {[1, 2, 3].map((level) => (
+      <div className="flex flex-wrap items-center justify-between gap-1 border-b bg-gray-50 p-2">
+        <div className="max-[450px]:border-b-border flex flex-wrap items-center gap-2 max-[450px]:border-b">
           <button
-            key={level}
             type="button"
-            className={buttonClass(editor.isActive("heading", { level }))}
+            className={buttonClass(editor.isActive("bold"))}
+            onClick={() => editor.chain().focus().toggleBold().run()}
+          >
+            <b>B</b>
+          </button>
+
+          <button
+            type="button"
+            className={buttonClass(editor.isActive("italic"))}
+            onClick={() => editor.chain().focus().toggleItalic().run()}
+          >
+            <i>I</i>
+          </button>
+
+          <button
+            type="button"
+            className={buttonClass(editor.isActive("underline"))}
+            onClick={() => editor.chain().focus().toggleUnderline().run()}
+          >
+            <u>U</u>
+          </button>
+
+          <button
+            type="button"
+            className={buttonClass(editor.isActive("strike"))}
+            onClick={() => editor.chain().focus().toggleStrike().run()}
+          >
+            <s>S</s>
+          </button>
+        </div>
+
+        <span className="mx-1 h-6 w-px bg-gray-300 max-[450px]:hidden" />
+
+        <div className="max-[450px]:border-b-border flex flex-wrap items-center gap-2 max-[450px]:border-b">
+          {[1, 2, 3].map((level) => (
+            <button
+              key={level}
+              type="button"
+              className={buttonClass(editor.isActive("heading", { level }))}
+              onClick={() =>
+                editor
+                  .chain()
+                  .focus()
+                  .toggleHeading({ level: level as 1 | 2 | 3 })
+                  .run()
+              }
+            >
+              H{level}
+            </button>
+          ))}
+
+          <button
+            type="button"
+            className={buttonClass(editor.isActive("paragraph"))}
+            onClick={() => editor.chain().focus().setParagraph().run()}
+          >
+            P
+          </button>
+        </div>
+
+        <span className="mx-1 h-6 w-px bg-gray-300 max-[450px]:hidden" />
+
+        <div className="max-[450px]:border-b-border flex flex-wrap items-center gap-2 max-[450px]:border-b">
+          <button
+            type="button"
+            className={buttonClass(editor.isActive("bulletList"))}
+            onClick={() => editor.chain().focus().toggleBulletList().run()}
+          >
+            • List
+          </button>
+
+          <button
+            type="button"
+            className={buttonClass(editor.isActive("orderedList"))}
+            onClick={() => editor.chain().focus().toggleOrderedList().run()}
+          >
+            1. List
+          </button>
+
+          <button
+            type="button"
+            className={buttonClass(editor.isActive("blockquote"))}
+            onClick={() => editor.chain().focus().toggleBlockquote().run()}
+          >
+            Quote
+          </button>
+        </div>
+
+        <span className="mx-1 h-6 w-px bg-gray-300 max-[450px]:hidden" />
+
+        <div className="max-[450px]:border-b-border flex flex-wrap items-center gap-2 max-[450px]:border-b">
+          <button
+            type="button"
+            className={buttonClass(editor.isActive({ textAlign: "left" }))}
+            onClick={() => editor.chain().focus().setTextAlign("left").run()}
+          >
+            Left
+          </button>
+
+          <button
+            type="button"
+            className={buttonClass(editor.isActive({ textAlign: "center" }))}
+            onClick={() => editor.chain().focus().setTextAlign("center").run()}
+          >
+            Center
+          </button>
+
+          <button
+            type="button"
+            className={buttonClass(editor.isActive({ textAlign: "right" }))}
+            onClick={() => editor.chain().focus().setTextAlign("right").run()}
+          >
+            Right
+          </button>
+        </div>
+
+        <span className="mx-1 h-6 w-px bg-gray-300 max-[450px]:hidden" />
+
+        <div className="max-[450px]:border-b-border flex flex-wrap items-center gap-2 max-[450px]:border-b">
+          <button
+            type="button"
+            className={buttonClass(false)}
+            onClick={() => {
+              const url = window.prompt("Enter URL:");
+
+              if (url) {
+                editor.chain().focus().setLink({ href: url }).run();
+              }
+            }}
+          >
+            Link
+          </button>
+
+          <button
+            type="button"
+            className={buttonClass(false)}
+            onClick={() => editor.chain().focus().setHorizontalRule().run()}
+          >
+            HR
+          </button>
+        </div>
+
+        <span className="mx-1 h-6 w-px bg-gray-300 max-[450px]:hidden" />
+
+        <div className="flex flex-wrap items-center gap-2">
+          <button
+            type="button"
+            className={buttonClass(false)}
+            onClick={() => editor.chain().focus().undo().run()}
+            disabled={!editor.can().undo()}
+          >
+            Undo
+          </button>
+
+          <button
+            type="button"
+            className={buttonClass(false)}
+            onClick={() => editor.chain().focus().redo().run()}
+            disabled={!editor.can().redo()}
+          >
+            Redo
+          </button>
+
+          <button
+            type="button"
+            className={buttonClass(false)}
             onClick={() =>
-              editor
-                .chain()
-                .focus()
-                .toggleHeading({ level: level as 1 | 2 | 3 })
-                .run()
+              editor.chain().focus().unsetAllMarks().clearNodes().run()
             }
           >
-            H{level}
+            Clear
           </button>
-        ))}
-
-        <button
-          type="button"
-          className={buttonClass(editor.isActive("paragraph"))}
-          onClick={() => editor.chain().focus().setParagraph().run()}
-        >
-          P
-        </button>
-
-        <span className="mx-1 h-6 w-px bg-gray-300" />
-
-        <button
-          type="button"
-          className={buttonClass(editor.isActive("bulletList"))}
-          onClick={() => editor.chain().focus().toggleBulletList().run()}
-        >
-          • List
-        </button>
-
-        <button
-          type="button"
-          className={buttonClass(editor.isActive("orderedList"))}
-          onClick={() => editor.chain().focus().toggleOrderedList().run()}
-        >
-          1. List
-        </button>
-
-        <button
-          type="button"
-          className={buttonClass(editor.isActive("blockquote"))}
-          onClick={() => editor.chain().focus().toggleBlockquote().run()}
-        >
-          Quote
-        </button>
-
-        <span className="mx-1 h-6 w-px bg-gray-300" />
-
-        <button
-          type="button"
-          className={buttonClass(editor.isActive({ textAlign: "left" }))}
-          onClick={() => editor.chain().focus().setTextAlign("left").run()}
-        >
-          Left
-        </button>
-
-        <button
-          type="button"
-          className={buttonClass(editor.isActive({ textAlign: "center" }))}
-          onClick={() => editor.chain().focus().setTextAlign("center").run()}
-        >
-          Center
-        </button>
-
-        <button
-          type="button"
-          className={buttonClass(editor.isActive({ textAlign: "right" }))}
-          onClick={() => editor.chain().focus().setTextAlign("right").run()}
-        >
-          Right
-        </button>
-
-        <span className="mx-1 h-6 w-px bg-gray-300" />
-
-        <button
-          type="button"
-          className={buttonClass(false)}
-          onClick={() => {
-            const url = window.prompt("Enter URL:");
-
-            if (url) {
-              editor.chain().focus().setLink({ href: url }).run();
-            }
-          }}
-        >
-          Link
-        </button>
-
-        <button
-          type="button"
-          className={buttonClass(false)}
-          onClick={() => editor.chain().focus().setHorizontalRule().run()}
-        >
-          HR
-        </button>
-
-        <span className="mx-1 h-6 w-px bg-gray-300" />
-
-        <button
-          type="button"
-          className={buttonClass(false)}
-          onClick={() => editor.chain().focus().undo().run()}
-          disabled={!editor.can().undo()}
-        >
-          Undo
-        </button>
-
-        <button
-          type="button"
-          className={buttonClass(false)}
-          onClick={() => editor.chain().focus().redo().run()}
-          disabled={!editor.can().redo()}
-        >
-          Redo
-        </button>
-
-        <button
-          type="button"
-          className={buttonClass(false)}
-          onClick={() =>
-            editor.chain().focus().unsetAllMarks().clearNodes().run()
-          }
-        >
-          Clear
-        </button>
+        </div>
       </div>
 
       {/* Editor */}

@@ -48,28 +48,35 @@ const General = () => {
 
   return (
     <>
-      <h2 className="text-4xl font-bold">General Information</h2>
+      <h2 className="text-2xl font-bold max-md:text-center md:text-3xl lg:text-4xl">
+        General Information
+      </h2>
       <div className="">
         <form
           action=""
           className="[&>div]:not-first:border-t-border py-12 [&_input]:shadow [&_input]:shadow-black/10 [&_input]:transition [&_input]:outline-none [&_input]:focus:border-black [&>div]:not-first:border-t"
         >
           <div className="items-center py-8">
-            <div className="flex justify-between lg:w-3/5">
-              <label htmlFor="product-title" className="text-3xl font-semibold">
+            <div className="flex justify-between max-md:flex-col xl:w-3/5">
+              <label
+                htmlFor="product-title"
+                className="text-xl font-semibold max-md:mb-6 lg:text-3xl"
+              >
                 Product Title
               </label>
               <input
                 type="text"
                 id="product-title"
-                className="border-border text-primary w-full basis-[45%] rounded-md border-2 p-2 placeholder:text-black/30"
+                className="border-border text-primary w-full basis-[45%] rounded-md border-2 p-2 placeholder:text-sm placeholder:text-black/30"
                 placeholder="Write a unique name for product"
               />
             </div>
           </div>
           <div className="">
-            <div className="flex justify-between py-8 lg:w-3/5">
-              <h3 className="text-3xl font-semibold">Category</h3>
+            <div className="flex justify-between py-8 max-md:flex-col xl:w-3/5">
+              <h3 className="text-xl font-semibold max-md:mb-6 lg:text-3xl">
+                Category
+              </h3>
               <div className="flex w-full basis-[45%] flex-col gap-6 [&>div]:flex [&>div]:flex-col [&>div]:gap-2">
                 <div className="">
                   <span className="text-sm">Category</span>
@@ -89,7 +96,7 @@ const General = () => {
                   />
                 </div>
                 <div className="">
-                  <Field className="w-full max-w-sm">
+                  <Field className="w-full">
                     <FieldLabel>Sub Category</FieldLabel>
                     <TagsInput
                       value={selectedCategories}
@@ -134,38 +141,45 @@ const General = () => {
             </div>
           </div>
           <div className="">
-            <div className="flex justify-between py-8 lg:w-3/5">
-              <label htmlFor="product-stock" className="text-3xl font-semibold">
+            <div className="flex justify-between py-8 max-md:flex-col xl:w-3/5">
+              <label
+                htmlFor="product-stock"
+                className="text-xl font-semibold max-md:mb-6 lg:text-3xl"
+              >
                 Product stock
               </label>
               <input
                 type="number"
-                className="border-border basis-[45%] rounded-md border-2 p-2"
+                className="border-border basis-[45%] rounded-md border-2 p-2 placeholder:text-sm"
                 placeholder="100"
                 id="product-stock"
               />
             </div>
           </div>
           <div className="">
-            <div className="flex justify-between py-8 lg:w-3/5">
-              <span className="text-3xl font-semibold">
+            <div className="flex justify-between py-8 max-md:flex-col xl:w-3/5">
+              <span className="text-xl font-semibold max-md:mb-6 lg:text-3xl">
                 More Info (accordions)
               </span>
               <div className="flex basis-[45%] flex-col gap-4">
-                <div className="flex flex-col gap-2 mb-6">
-                  <label htmlFor="accordion-title" className="text-sm">Accordion Title</label>
+                <div className="mb-6 flex flex-col gap-2">
+                  <label htmlFor="accordion-title" className="text-md">
+                    Accordion Title
+                  </label>
                   <input
                     type="text"
                     id="accordion-title"
-                    className="border-border rounded-md border-2 p-2"
+                    className="border-border rounded-md border-2 p-2 placeholder:text-sm"
                     placeholder="Accordion Title"
                   />
                 </div>
                 <div className="flex flex-col gap-2">
-                  <label htmlFor="accordion-desc" className="text-sm">Description</label>
+                  <label htmlFor="accordion-desc" className="text-md">
+                    Description
+                  </label>
                   <textarea
                     id="accordion-desc"
-                    className="border-border rounded-md border-2 p-2"
+                    className="border-border rounded-md border-2 p-2 placeholder:text-sm"
                     placeholder="Accordion Description"
                   />
                 </div>

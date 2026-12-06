@@ -53,7 +53,7 @@ const ImageUploader = () => {
         )}
       >
         <UploadCloud />
-        <div className="my-6 flex flex-col items-center justify-center gap-2">
+        <div className="my-6 flex flex-col items-center justify-center gap-2 text-center">
           <p className="text-xl font-bold">Click to upload or drag and drop</p>
           <p>
             Allowed format only:
@@ -74,7 +74,7 @@ const ImageUploader = () => {
             className="hidden"
             onChange={handleChange}
           />
-          <span className="text-sm font-medium">
+          <span className="text-sm font-medium text-center">
             {isDragging
               ? "Drop your file here"
               : file
