@@ -13,6 +13,7 @@ type ProductBoxProps = {
   title?: string;
   price?: string;
   rate?: number; // ۰ تا ۵
+  edit?: boolean;
 };
 
 const ProductBox = ({
@@ -20,6 +21,7 @@ const ProductBox = ({
   title = "Barista",
   price = "$200",
   rate = 4,
+  edit = false,
 }: ProductBoxProps) => {
   return (
     <Motions y={20} duration={1} amount={0.3}>
@@ -41,14 +43,15 @@ const ProductBox = ({
                   className="aspect-square w-full cursor-pointer object-cover transition-transform duration-500 ease-out group-hover/img:scale-110"
                 />
               </div>
-
-              <button
-                type="button"
-                aria-label="Add to favorites"
-                className="absolute top-5 right-5 z-10 translate-z-16"
-              >
-                <Heart className="cursor-pointer transition hover:scale-125 hover:rotate-12" />
-              </button>
+              {!edit && (
+                <button
+                  type="button"
+                  aria-label="Add to favorites"
+                  className="absolute top-5 right-5 z-10 translate-z-16"
+                >
+                  <Heart className="cursor-pointer transition hover:scale-125 hover:rotate-12" />
+                </button>
+              )}
             </Link>
 
             {/* ================= پنل پایین ================= */}
@@ -68,13 +71,22 @@ const ProductBox = ({
                   </span>
                 </div>
 
-                <div className="flex flex-wrap items-center justify-between gap-2 pt-4 max-[440px]:justify-center sm:pt-6">
-                  <button
-                    type="button"
-                    className="bg-primary cursor-pointer rounded-sm p-2 text-[12px] font-semibold text-nowrap text-white transition hover:brightness-110 active:scale-95 sm:text-sm md:px-4 md:py-2"
-                  >
-                    Add to cart
-                  </button>
+                <div className="flex flex-wrap items-center justify-center 2xl:justify-between gap-2 pt-4 max-[440px]:justify-center sm:pt-6">
+                  {edit ? (
+                    <button
+                      type="button"
+                      className="bg-primary cursor-pointer rounded-sm p-2 text-[12px] font-semibold text-nowrap text-white transition hover:brightness-110 active:scale-95 sm:text-sm md:px-4 md:py-2"
+                    >
+                      Edit Product
+                    </button>
+                  ) : (
+                    <button
+                      type="button"
+                      className="bg-primary cursor-pointer rounded-sm p-2 text-[12px] font-semibold text-nowrap text-white transition hover:brightness-110 active:scale-95 sm:text-sm md:px-4 md:py-2"
+                    >
+                      Add to cart
+                    </button>
+                  )}
 
                   <div className="flex basis-[35%] justify-between">
                     {Array.from({ length: 5 }, (_, i) =>
