@@ -13,10 +13,13 @@ import { cn } from "cn";
 import Link from "next/link";
 import { sidebarItems } from "../../_data";
 import { Motions } from "@/components/motions/Motions";
+import { usePathname } from "next/navigation";
 
 const SideBar = () => {
   const [showSubmenu, setShowSubmenu] = useState<number[]>([]);
   const [showSidebar, setShowSidebar] = useState(false);
+
+  const pathname = usePathname();
 
   return (
     <>
@@ -56,7 +59,7 @@ const SideBar = () => {
             </div>
             {sidebarItems.map(({ id, links, title, Icon, href }) =>
               links ? (
-                <div className="" key={id}>
+                <div className="flex flex-col gap-2" key={id}>
                   <div
                     onClick={() =>
                       setShowSubmenu((prev) =>
@@ -80,15 +83,22 @@ const SideBar = () => {
                         "max-h-125 translate-y-0 opacity-100",
                     )}
                   >
-                    {links?.map(({ id, text, href }) => (
-                      <li
-                        key={id}
-                        className={cn("flex items-center gap-2", "")}
-                      >
-                        <span className="mb-0.5">•</span>
-                        <Link href={href}>{text}</Link>
-                      </li>
-                    ))}
+                    {links?.map(({ id, text, href }) => {
+                      const isActive = pathname.includes(href);
+
+                      return (
+                        <li
+                          key={id}
+                          className={cn(
+                            "flex items-center gap-2",
+                            isActive && "bg-primary text-white",
+                          )}
+                        >
+                          <span className="mb-0.5">•</span>
+                          <Link href={href}>{text}</Link>
+                        </li>
+                      );
+                    })}
                   </ul>
                 </div>
               ) : (
