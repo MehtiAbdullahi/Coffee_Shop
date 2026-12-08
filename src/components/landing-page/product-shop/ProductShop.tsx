@@ -125,17 +125,9 @@ const ProductShop = ({ products }: productsProps) => {
             viewport={{ once: true, amount: 0.1 }}
             className="mt-12 grid grid-cols-1 gap-4 px-4 sm:mt-16 sm:grid-cols-2 sm:gap-6 sm:px-6 lg:mt-20 lg:grid-cols-3 xl:grid-cols-4"
           >
-            {products
-              .slice(0, 8)
-              .map(({ thumbnail, id, price, rate, title }) => (
-                <ProductBox
-                  key={id}
-                  thumbnail={thumbnail}
-                  title={title}
-                  price={price}
-                  rate={rate}
-                />
-              ))}
+            {products.slice(0, 8).map((product) => (
+              <ProductBox key={product.id} {...product} />
+            ))}
           </motion.div>
 
           {/* ================= دکمه ================= */}

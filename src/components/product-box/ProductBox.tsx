@@ -25,8 +25,6 @@ const ProductBox = ({
   rate = 4,
   edit = false,
 }: ProductBoxProps) => {
-  console.log(id);
-
   return (
     <Motions y={20} duration={1} amount={0.3}>
       <span>
