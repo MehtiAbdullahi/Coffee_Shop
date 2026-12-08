@@ -1,12 +1,4 @@
-export interface MoreInfoItem {
-  title: string;
-  text: string;
-}
-
-export interface MoreInfoSection {
-  title: string;
-  item: MoreInfoItem[];
-}
+import { MoreInformation } from "./acordion";
 
 export interface ProductsType {
   id: number;
@@ -16,8 +8,11 @@ export interface ProductsType {
   images: string[];
   price: string;
   rate: number;
+  category: string;
+  sub_category: string[];
+  brand: string;
   SKU: string;
-  more_information: MoreInfoSection;
+  more_information: MoreInformation[];
   created_at: string;
   stock: number;
   is_available: boolean;

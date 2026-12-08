@@ -2,10 +2,10 @@ import React from "react";
 import Link from "next/link";
 import ProductBox from "@/components/product-box/ProductBox";
 import Accordion from "@/components/acordion/Acordion";
-import { AccordionItem } from "@/types/acordion";
+import { MoreInformation } from "@/types/acordion";
 import { Motions } from "@/components/motions/Motions";
 
-const accordionItems: AccordionItem[] = [
+const accordionItems: MoreInformation[] = [
   {
     id: 1,
     title: "Key Features",
@@ -143,10 +143,10 @@ const Product = () => {
       <div className="text-center">
         <h3 className="mt-16 mb-12 text-3xl font-bold">Related Product</h3>
         <div className="grid grid-cols-2 items-center justify-center xl:flex">
-          <ProductBox />
-          <ProductBox />
-          <ProductBox />
-          <ProductBox />
+          <ProductBox id={1} />
+          <ProductBox id={2} />
+          <ProductBox id={3} />
+          <ProductBox id={4} />
         </div>
       </div>
     </section>

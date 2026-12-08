@@ -16,15 +16,24 @@ interface SelectProps {
   items: itemsType[];
   sgClass: string;
   stClass: string;
+  value?: string;
+  onValueChange?: (value: string | null) => void;
 }
 
-const SelectHandler = ({ items, sgClass, stClass }: SelectProps) => {
+const SelectHandler = ({
+  items,
+  sgClass,
+  stClass,
+  value,
+  onValueChange,
+}: SelectProps) => {
   return (
-    <div className="">
-      <Select items={items}>
+    <div>
+      <Select value={value} onValueChange={onValueChange}>
         <SelectTrigger className={stClass}>
-          <SelectValue />
+          <SelectValue placeholder="Select an option" />
         </SelectTrigger>
+
         <SelectContent className={sgClass}>
           <SelectGroup>
             {items.map((item) => (

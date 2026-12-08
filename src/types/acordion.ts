@@ -1,14 +1,13 @@
-export interface AccordionContent {
+export interface MoreInformationItem {
   title: string;
   text: string;
 }
 
-export interface AccordionItem {
+export interface MoreInformation {
   id: number;
   title: string;
-  content: AccordionContent[];
+  content: MoreInformationItem[];
 }
-
 export interface AccordionProps {
-  items: AccordionItem[];
+  items: MoreInformation[];
 }

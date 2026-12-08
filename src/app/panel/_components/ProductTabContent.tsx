@@ -1,27 +1,28 @@
 "use client";
 import React from "react";
 import { useSearchParams } from "next/navigation";
-import General from "../add-product/_components/add-products-sections/General";
-import Thumbnail from "../add-product/_components/add-products-sections/Thumbnail";
-import Description from "../add-product/_components/add-products-sections/Description";
+import General from "./product-form/General";
+import Thumbnail from "./product-form/Thumbnail";
+import Description from "./product-form/Description";
+import { ProductsType } from "@/types/products";
 
-const ProductTabContent = () => {
+const ProductTabContent = ({ product }: { product?: ProductsType }) => {
   const searchParams = useSearchParams();
   const activeTab = searchParams.get("tab") || "General";
 
   const renderActiveTab = () => {
     switch (activeTab) {
       case "General":
-        return <General />;
+        return <General data={product} />;
 
       case "Thumbnail":
-        return <Thumbnail />;
+        return <Thumbnail data={product} />;
 
       case "Description":
-        return <Description />;
+        return <Description data={product} />;
 
       default:
-        return <General />;
+        return <General data={product} />;
     }
   };
 

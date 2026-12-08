@@ -1,20 +1,17 @@
 import ProductBox from "@/components/product-box/ProductBox";
-import Link from "next/link";
+import { getProducts } from "@/services/products";
 import React from "react";
 
-const AllProduct = () => {
+const AllProduct = async () => {
+  const products = await getProducts();
+
   return (
     <section className="container mx-auto max-w-[1800px] px-2 md:px-8 lg:px-12">
       <h1 className="text-3xl font-bold">All Products</h1>
-      <div className="grid xl:grid-cols-4 sm:grid-cols-3 grid-cols-2 my-6">
-        <ProductBox edit />
-        <ProductBox edit />
-        <ProductBox edit />
-        <ProductBox edit />
-        <ProductBox edit />
-        <ProductBox edit />
-        <ProductBox edit />
-        <ProductBox edit />
+      <div className="my-6 grid grid-cols-2 sm:grid-cols-3 xl:grid-cols-4">
+        {products.map((p) => (
+          <ProductBox edit {...p} key={p.id}/>
+        ))}
       </div>
     </section>
   );

@@ -9,6 +9,7 @@ import Link from "next/link";
 import { Motions } from "../motions/Motions";
 
 type ProductBoxProps = {
+  id: number;
   thumbnail?: string;
   title?: string;
   price?: string;
@@ -17,12 +18,15 @@ type ProductBoxProps = {
 };
 
 const ProductBox = ({
+  id,
   thumbnail = "/images/products/coffee4.webp",
   title = "Barista",
   price = "$200",
   rate = 4,
   edit = false,
 }: ProductBoxProps) => {
+  console.log(id);
+
   return (
     <Motions y={20} duration={1} amount={0.3}>
       <span>
@@ -32,7 +36,7 @@ const ProductBox = ({
             {/* ================= عکس ================= */}
             {/* این لایه فقط وقتی موس روی پنل پایین است، عقب می‌رود */}
             <Link
-              href="/product"
+              href={edit ? `edit-product/${id}` : `/product/${id}`}
               className="group/img relative w-full shrink-0 transition-transform duration-300 ease-out transform-3d hover:group-has-[[data-panel]:hover]/card:translate-y-2 hover:group-has-[[data-panel]:hover]/card:-translate-z-10 hover:group-has-[[data-panel]:hover]/card:brightness-90"
             >
               {/* با هاور روی عکس: کمی جلو می‌آید و داخل قاب زوم می‌شود */}
@@ -61,7 +65,7 @@ const ProductBox = ({
               className="group/panel flex flex-1 flex-col transform-3d"
             >
               {/* لایه‌ی داخلی با هاور بالا و جلو می‌آید */}
-              <div className="bg-products-bg border-border flex flex-1 flex-col rounded-b-xl border-2 p-2 transition-all duration-300 ease-out transform-3d group-hover/panel:-translate-y-3 group-hover/panel:translate-z-14 group-hover/panel:rounded-xl group-hover/panel:shadow-2xl min-[530px]:px-5 sm:py-4">
+              <div className="bg-products-bg border-border flex flex-1 flex-col justify-between rounded-b-xl border-2 p-2 transition-all duration-300 ease-out transform-3d group-hover/panel:-translate-y-3 group-hover/panel:translate-z-14 group-hover/panel:rounded-xl group-hover/panel:shadow-2xl min-[530px]:px-5 sm:py-4">
                 <div className="flex flex-wrap items-center justify-between gap-2 sm:py-3">
                   <span className="text-sm font-bold min-[530px]:text-xl">
                     {title}
@@ -71,14 +75,14 @@ const ProductBox = ({
                   </span>
                 </div>
 
-                <div className="flex flex-wrap items-center justify-center 2xl:justify-between gap-2 pt-4 max-[440px]:justify-center sm:pt-6">
+                <div className="relative z-10 flex flex-wrap items-center justify-center gap-2 pt-4 max-[440px]:justify-center sm:pt-6 2xl:justify-between">
                   {edit ? (
-                    <button
-                      type="button"
+                    <Link
+                      href={`edit-product/${id}`}
                       className="bg-primary cursor-pointer rounded-sm p-2 text-[12px] font-semibold text-nowrap text-white transition hover:brightness-110 active:scale-95 sm:text-sm md:px-4 md:py-2"
                     >
                       Edit Product
-                    </button>
+                    </Link>
                   ) : (
                     <button
                       type="button"

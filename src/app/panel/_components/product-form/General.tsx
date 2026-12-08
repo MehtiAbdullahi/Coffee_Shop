@@ -1,12 +1,14 @@
 "use client";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Field, FieldLabel } from "@/components/ui/field";
 import {
   TagsInput,
   TagsInputContext,
   TagsInputItem,
 } from "@/components/ui/tags-input";
-import SelectHandler from "../SelectHandler";
+import SelectHandler from "../../add-product/_components/SelectHandler";
+import { ProductsType } from "@/types/products";
+import Accordion from "@/components/acordion/Acordion";
 
 const subCategories = ["Espresso", "Latte", "Cappuccino", "Americano", "Mocha"];
 
@@ -43,8 +45,27 @@ const brandItems = [
   { label: "Death Wish Coffee", value: "death-wish" },
 ];
 
-const General = () => {
-  const [selectedCategories, setSelectedCategories] = useState<string[]>([]);
+const General = ({ data }: { data?: ProductsType }) => {
+  const [selectedCategories, setSelectedCategories] = useState<string[]>(
+    data?.sub_category ?? [],
+  );
+  const [title, setTitle] = useState(data?.title ?? "");
+  const [productStock, setProductStock] = useState(data?.stock ?? "");
+  const [accorionOpenId, setAccorionOpenId] = useState<number | null>(1);
+  const [accordionContentIndex, setAccordionContentIndex] = useState<number>(0);
+  const [accordionTitle, setAccordionTitle] = useState<string>("");
+  const [descTitle, setDescTitle] = useState<string>("");
+  const [accordionDesc, setAccordionDesc] = useState<string>("");
+
+  useEffect(() => {
+    const currentAccordion = data?.more_information.find(
+      (item) => item.id === accorionOpenId,
+    );
+    setAccordionTitle(currentAccordion?.title ?? "");
+    const currentContent = currentAccordion?.content[accordionContentIndex];
+    setDescTitle(currentContent?.title ?? "");
+    setAccordionDesc(currentContent?.text ?? "");
+  }, [data, accorionOpenId, accordionContentIndex]);
 
   return (
     <>
@@ -67,6 +88,8 @@ const General = () => {
               <input
                 type="text"
                 id="product-title"
+                value={title}
+                onChange={(e) => setTitle(e.target.value)}
                 className="border-border text-primary w-full basis-[45%] rounded-md border-2 p-2 placeholder:text-sm placeholder:text-black/30"
                 placeholder="Write a unique name for product"
               />
@@ -84,6 +107,7 @@ const General = () => {
                   <SelectHandler
                     stClass="w-full border-border font-semibold"
                     sgClass="bg-white"
+                    value={data?.category ?? ""}
                     items={categoryItems}
                   />
                 </div>
@@ -92,6 +116,7 @@ const General = () => {
                   <SelectHandler
                     stClass="w-full border-border font-semibold"
                     sgClass="bg-white"
+                    value={data?.brand ?? ""}
                     items={brandItems}
                   />
                 </div>
@@ -101,7 +126,6 @@ const General = () => {
                     <TagsInput
                       value={selectedCategories}
                       readOnly
-
                       onValueChange={(details) =>
                         setSelectedCategories(details.value)
                       }
@@ -152,25 +176,42 @@ const General = () => {
                 type="number"
                 className="border-border basis-[45%] rounded-md border-2 p-2 placeholder:text-sm"
                 placeholder="100"
+                value={productStock}
+                onChange={(e) => setProductStock(e.target.value)}
                 id="product-stock"
               />
             </div>
           </div>
-          <div className="">
-            <div className="flex justify-between py-8 max-md:flex-col xl:w-3/5">
-              <span className="text-xl font-semibold max-md:mb-6 lg:text-3xl">
-                More Info (accordions)
-              </span>
-              <div className="flex basis-[45%] flex-col gap-4">
+          <div className="py-8">
+            <span className="text-xl font-semibold max-md:mb-6 lg:text-3xl">
+              More Info (accordions)
+            </span>
+            <div className="my-16 flex w-full items-center justify-around gap-6 max-xl:flex-col-reverse">
+              <div className="flex w-full basis-[40%] flex-col gap-4">
                 <div className="mb-6 flex flex-col gap-2">
                   <label htmlFor="accordion-title" className="text-md">
                     Accordion Title
                   </label>
                   <input
                     type="text"
+                    value={accordionTitle}
+                    onChange={(e) => setAccordionTitle(e.target.value)}
                     id="accordion-title"
                     className="border-border rounded-md border-2 p-2 placeholder:text-sm"
                     placeholder="Accordion Title"
+                  />
+                </div>
+                <div className="mb-6 flex flex-col gap-2">
+                  <label htmlFor="description-title" className="text-md">
+                    Description Title
+                  </label>
+                  <input
+                    type="text"
+                    value={descTitle}
+                    onChange={(e) => setDescTitle(e.target.value)}
+                    id="description-title"
+                    className="border-border rounded-md border-2 p-2 placeholder:text-sm"
+                    placeholder="Description Title"
                   />
                 </div>
                 <div className="flex flex-col gap-2">
@@ -179,11 +220,23 @@ const General = () => {
                   </label>
                   <textarea
                     id="accordion-desc"
+                    value={accordionDesc}
+                    onChange={(e) => setAccordionDesc(e.target.value)}
                     className="border-border rounded-md border-2 p-2 placeholder:text-sm"
                     placeholder="Accordion Description"
                   />
                 </div>
               </div>
+              {data && (
+                <div className="min-w-0 max-md:w-full">
+                  <Accordion
+                    items={data?.more_information ?? []}
+                    setIndex={setAccordionContentIndex}
+                    setId={setAccorionOpenId}
+                    mode="edit"
+                  />
+                </div>
+              )}
             </div>
           </div>
         </form>
