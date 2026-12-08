@@ -118,17 +118,11 @@ const ProductShop = ({ products }: productsProps) => {
           </motion.div>
 
           {/* ================= گرید محصولات ================= */}
-          <motion.div
-            variants={gridContainer}
-            initial="hidden"
-            whileInView="show"
-            viewport={{ once: true, amount: 0.1 }}
-            className="mt-12 grid grid-cols-1 gap-4 px-4 sm:mt-16 sm:grid-cols-2 sm:gap-6 sm:px-6 lg:mt-20 lg:grid-cols-3 xl:grid-cols-4"
-          >
+          <div className="mt-12 grid grid-cols-2 px-4 sm:mt-16 sm:grid-cols-2 sm:gap-6 sm:px-6 lg:mt-20 lg:grid-cols-3 xl:grid-cols-4">
             {products.slice(0, 8).map((product) => (
               <ProductBox key={product.id} {...product} />
             ))}
-          </motion.div>
+          </div>
 
           {/* ================= دکمه ================= */}
           <motion.div

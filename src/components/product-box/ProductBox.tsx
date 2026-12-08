@@ -2,8 +2,7 @@ import React from "react";
 import { Card3D, Card3DBody } from "../ui/card-3d";
 // Icons
 import Heart from "@/assets/icons/heart.svg";
-import Star from "@/assets/icons/star.svg";
-import Star1 from "@/assets/icons/star-1.svg";
+import { LuStar } from "react-icons/lu";
 
 import Link from "next/link";
 import { Motions } from "../motions/Motions";
@@ -32,7 +31,6 @@ const ProductBox = ({
           {/* group/card: برای اینکه عکس بفهمد موس روی پنل پایین است */}
           <Card3DBody className="group/card bg-card text-card-foreground flex h-full w-full max-w-sm flex-col transform-3d">
             {/* ================= عکس ================= */}
-            {/* این لایه فقط وقتی موس روی پنل پایین است، عقب می‌رود */}
             <Link
               href={edit ? `edit-product/${id}` : `/product/${id}`}
               className="group/img relative w-full shrink-0 transition-transform duration-300 ease-out transform-3d hover:group-has-[[data-panel]:hover]/card:translate-y-2 hover:group-has-[[data-panel]:hover]/card:-translate-z-10 hover:group-has-[[data-panel]:hover]/card:brightness-90"
@@ -49,31 +47,29 @@ const ProductBox = ({
                 <button
                   type="button"
                   aria-label="Add to favorites"
-                  className="absolute top-5 right-5 z-10 translate-z-16"
+                  className="absolute top-3 right-3 z-10 translate-z-16 min-[450px]:top-5 min-[450px]:right-5"
                 >
                   <Heart className="cursor-pointer transition hover:scale-125 hover:rotate-12" />
                 </button>
               )}
             </Link>
-
             {/* ================= پنل پایین ================= */}
-            {/* لایه‌ی بیرونی ثابت است (برای جلوگیری از پرش هاور) */}
             <div
               data-panel
               className="group/panel flex flex-1 flex-col transform-3d"
             >
               {/* لایه‌ی داخلی با هاور بالا و جلو می‌آید */}
-              <div className="bg-products-bg border-border flex flex-1 flex-col justify-between rounded-b-xl border-2 p-2 transition-all duration-300 ease-out transform-3d group-hover/panel:-translate-y-3 group-hover/panel:translate-z-14 group-hover/panel:rounded-xl group-hover/panel:shadow-2xl min-[530px]:px-5 sm:py-4">
-                <div className="flex flex-wrap items-center justify-between gap-2 sm:py-3">
-                  <span className="text-sm font-bold min-[530px]:text-xl">
+              <div className="bg-products-bg border-border flex flex-1 flex-col justify-between rounded-b-xl border-2 p-2 transition-all duration-300 ease-out transform-3d group-hover/panel:-translate-y-3 group-hover/panel:translate-z-14 group-hover/panel:rounded-xl group-hover/panel:shadow-2xl min-[530px]:px-5 sm:p-4 sm:py-4">
+                <div className="flex flex-wrap items-center justify-end gap-2 min-[460px]:justify-between sm:py-3">
+                  <span className="truncate text-[11px] font-bold min-[500px]:text-sm sm:text-xl">
                     {title}
                   </span>
                   <span className="text-sm font-semibold min-[530px]:text-xl">
-                    {price}
+                    ${price}
                   </span>
                 </div>
 
-                <div className="relative z-10 flex flex-wrap items-center justify-center gap-2 pt-4 max-[440px]:justify-center sm:pt-6 2xl:justify-between">
+                <div className="relative z-10 flex flex-wrap items-center justify-end gap-2 pt-4 min-[450px]:justify-between sm:pt-6">
                   {edit ? (
                     <Link
                       href={`edit-product/${id}`}
@@ -84,7 +80,7 @@ const ProductBox = ({
                   ) : (
                     <button
                       type="button"
-                      className="bg-primary cursor-pointer rounded-sm p-2 text-[12px] font-semibold text-nowrap text-white transition hover:brightness-110 active:scale-95 sm:text-sm md:px-4 md:py-2"
+                      className="bg-primary cursor-pointer rounded-sm p-2 text-[12px] font-semibold text-nowrap text-white transition hover:brightness-110 active:scale-95 max-[460px]:hidden sm:text-sm md:px-4 md:py-2"
                     >
                       Add to cart
                     </button>
@@ -92,7 +88,14 @@ const ProductBox = ({
 
                   <div className="flex basis-[35%] justify-between">
                     {Array.from({ length: 5 }, (_, i) =>
-                      i < rate ? <Star key={i} /> : <Star1 key={i} />,
+                      i < rate ? (
+                        <LuStar
+                          key={i}
+                          className="fill-[#eab308] text-[#eab308] w-3 h-3 sm:w-4 sm:h-4"
+                        />
+                      ) : (
+                        <LuStar key={i} className="text-[#eab308] w-3 h-3 sm:w-4 sm:h-4" />
+                      ),
                     )}
                   </div>
                 </div>
