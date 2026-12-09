@@ -1,7 +1,7 @@
 import Tabs from "../_components/Tabs";
 import ProductTabContent from "../_components/ProductTabContent";
 
-const tabsItem = ["General", "Thumbnail", "Description"];
+const tabsItem = ["General", "Thumbnail", "Description", "Preview"];
 
 const AddProduct = () => {
   return (

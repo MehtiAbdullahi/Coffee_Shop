@@ -14,8 +14,8 @@ interface AccordionProps {
   setIndex?: (id: number) => void;
   setId?: (id: number | null) => void;
   mode?: "view" | "edit";
-  removeAccordion: (id: number) => void;
-  removeSubAccordion: (id: number) => void;
+  removeAccordion?: (id: number) => void;
+  removeSubAccordion?: (id: number) => void;
 }
 
 export default function Accordion({
@@ -60,7 +60,7 @@ export default function Accordion({
                 {mode === "edit" && (
                   <LuTrash
                     size={22}
-                    onClick={() => removeAccordion(item.id)}
+                    onClick={() => removeAccordion?.(item.id)}
                     className="cursor-pointer text-red-500 transition hover:scale-110 hover:rotate-5 active:scale-100"
                   />
                 )}
@@ -102,7 +102,7 @@ export default function Accordion({
                         </span>
                         <LuTrash
                           size={22}
-                          onClick={() => removeSubAccordion(index)}
+                          onClick={() => removeSubAccordion?.(index)}
                           className="cursor-pointer text-red-500 transition hover:scale-110 hover:rotate-5 active:scale-100"
                         />
                       </div>

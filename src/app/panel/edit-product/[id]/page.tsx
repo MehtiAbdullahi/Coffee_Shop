@@ -7,7 +7,7 @@ interface Props {
     id: string;
   }>;
 }
-const tabsItem = ["General", "Thumbnail", "Description"];
+const tabsItem = ["General", "Thumbnail", "Description", "Preview"];
 
 const EditProduct = async ({ params }: Props) => {
   const { id } = await params;

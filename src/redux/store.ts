@@ -1,10 +1,12 @@
 import { configureStore } from "@reduxjs/toolkit";
 import authReducer from "@/redux/store/authSlice";
+import productReducer from "@/redux/store/productSlice";
 
 export const makeStore = () => {
   return configureStore({
     reducer: {
       auth: authReducer,
+      product: productReducer,
     },
   });
 };
