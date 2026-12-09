@@ -7,12 +7,15 @@ import MinusCircle from "@/assets/icons/Minus-circle.svg";
 import PlusCircle from "@/assets/icons/Plus-circle.svg";
 import { MoreInformation } from "@/types/acordion";
 import { FaEdit } from "react-icons/fa";
+import { LuTrash } from "react-icons/lu";
 
 interface AccordionProps {
   items: MoreInformation[];
   setIndex?: (id: number) => void;
   setId?: (id: number | null) => void;
   mode?: "view" | "edit";
+  removeAccordion: (id: number) => void;
+  removeSubAccordion: (id: number) => void;
 }
 
 export default function Accordion({
@@ -20,6 +23,8 @@ export default function Accordion({
   setId,
   setIndex,
   mode,
+  removeAccordion,
+  removeSubAccordion,
 }: AccordionProps) {
   const [openId, setOpenId] = useState<number | null>(1);
 
@@ -31,7 +36,7 @@ export default function Accordion({
   };
 
   return (
-    <div className="border-primary/50 hover:border-primary/10 mx-auto mt-10 w-full min-w-0 max-w-xl rounded-xl border transition-all">
+    <div className="border-primary/50 hover:border-primary/10 mt-10 w-full min-w-0 overflow-hidden rounded-xl border transition-all">
       {items.map((item) => {
         const isOpen = openId === item.id;
 
@@ -47,9 +52,18 @@ export default function Accordion({
               aria-controls={`accordion-content-${item.id}`}
               className="flex w-full items-center justify-between p-5 text-right"
             >
-              <span className="font-semibold text-gray-800 text-left">{item.title}</span>
+              <span className="text-left font-semibold text-gray-800">
+                {item.title}
+              </span>
 
-              <span className="flex h-8 w-8 cursor-pointer items-center justify-center rounded-full transition-all duration-300">
+              <span className="flex cursor-pointer items-center justify-center gap-2 rounded-full transition-all duration-300">
+                {mode === "edit" && (
+                  <LuTrash
+                    size={22}
+                    onClick={() => removeAccordion(item.id)}
+                    className="cursor-pointer text-red-500 transition hover:scale-110 hover:rotate-5 active:scale-100"
+                  />
+                )}
                 {openId === item.id ? <MinusCircle /> : <PlusCircle />}
               </span>
             </button>
@@ -70,19 +84,29 @@ export default function Accordion({
                     className="mx-6 my-4 flex items-center justify-between gap-4"
                   >
                     <div className="flex items-center gap-3 max-md:flex-col max-md:items-start">
-                      <span className="text-primary text-md font-bold md:text-xl text-nowrap">
+                      <span className="text-primary text-md font-bold text-nowrap md:text-xl">
                         {i.title}
                       </span>
                       <p className="text-primary text-[13px] leading-7 font-medium text-shadow-md md:text-sm">
                         {i.text}
                       </p>
                     </div>
-                    <span className="cursor-pointer transition hover:scale-110 active:scale-100">
-                      <FaEdit
-                        onClick={() => setIndex?.(index)}
-                        className="transition hover:text-red-500"
-                      />
-                    </span>
+                    {mode === "edit" && (
+                      <div className="flex flex-row-reverse items-center gap-3">
+                        <span className="cursor-pointer transition hover:scale-110 active:scale-100">
+                          <FaEdit
+                            onClick={() => setIndex?.(index)}
+                            className="transition hover:text-yellow-500"
+                            size={21}
+                          />
+                        </span>
+                        <LuTrash
+                          size={22}
+                          onClick={() => removeSubAccordion(index)}
+                          className="cursor-pointer text-red-500 transition hover:scale-110 hover:rotate-5 active:scale-100"
+                        />
+                      </div>
+                    )}
                   </div>
                 ))}
               </div>

@@ -9,6 +9,7 @@ import {
 import SelectHandler from "../../add-product/_components/SelectHandler";
 import { ProductsType } from "@/types/products";
 import Accordion from "@/components/acordion/Acordion";
+import { MoreInformation } from "@/types/acordion";
 
 const subCategories = ["Espresso", "Latte", "Cappuccino", "Americano", "Mocha"];
 
@@ -26,6 +27,7 @@ const categoryItems = [
   { label: "Cold Brew", value: "cold-brew" },
   { label: "Organic Coffee", value: "organic-coffee" },
 ];
+
 const brandItems = [
   { label: "Select a brand", value: null },
   { label: "Lavazza", value: "lavazza" },
@@ -46,200 +48,345 @@ const brandItems = [
 ];
 
 const General = ({ data }: { data?: ProductsType }) => {
+  const [title, setTitle] = useState(data?.title ?? "");
+  const [category, setCategory] = useState<string>(data?.category ?? "");
+  const [brand, setBrand] = useState<string>(data?.brand ?? "");
   const [selectedCategories, setSelectedCategories] = useState<string[]>(
     data?.sub_category ?? [],
   );
-  const [title, setTitle] = useState(data?.title ?? "");
   const [productStock, setProductStock] = useState(data?.stock ?? "");
-  const [accorionOpenId, setAccorionOpenId] = useState<number | null>(1);
-  const [accordionContentIndex, setAccordionContentIndex] = useState<number>(0);
+
   const [accordionTitle, setAccordionTitle] = useState<string>("");
   const [descTitle, setDescTitle] = useState<string>("");
   const [accordionDesc, setAccordionDesc] = useState<string>("");
+  const [accordions, setAccordions] = useState<MoreInformation[]>(
+    data?.more_information ?? [],
+  );
+
+  const [accordionOpenId, setAccordionOpenId] = useState<number | null>(1);
+  const [accordionContentIndex, setAccordionContentIndex] = useState<number>(0);
+
+  const [error, setError] = useState(false);
 
   useEffect(() => {
-    const currentAccordion = data?.more_information.find(
-      (item) => item.id === accorionOpenId,
+    const currentAccordion = accordions.find(
+      (item) => item.id === accordionOpenId,
     );
     setAccordionTitle(currentAccordion?.title ?? "");
     const currentContent = currentAccordion?.content[accordionContentIndex];
     setDescTitle(currentContent?.title ?? "");
     setAccordionDesc(currentContent?.text ?? "");
-  }, [data, accorionOpenId, accordionContentIndex]);
+  }, [accordions, accordionOpenId, accordionContentIndex]);
+
+  const validInputs =
+    accordionTitle && descTitle && accordionDesc && accordions;
+
+  const addAccordion = () => {
+    const newId =
+      accordions.length > 0
+        ? Math.max(...accordions.map((item) => item.id)) + 1
+        : 1;
+
+    if (validInputs) {
+      setAccordions((prev) => [
+        ...prev,
+        {
+          id: newId,
+          title: accordionTitle,
+          content: [
+            {
+              title: descTitle,
+              text: accordionDesc,
+            },
+          ],
+        },
+      ]);
+      setError(false);
+    } else {
+      setError(true);
+    }
+  };
+
+  const addSubAccordion = () => {
+    if (accordionOpenId === null) return;
+
+    const currentAccordion = accordions.find(
+      (item) => item.id === accordionOpenId,
+    );
+
+    if (!currentAccordion) return;
+
+    setAccordionContentIndex(currentAccordion.content.length);
+
+    setAccordions((prev) =>
+      prev.map((item) =>
+        item.id === accordionOpenId
+          ? {
+              ...item,
+              content: [
+                ...item.content,
+                { title: descTitle, text: accordionDesc },
+              ],
+            }
+          : item,
+      ),
+    );
+  };
+
+  const updateAccordion = () => {
+    const hasThisAcc = accordions.some((acc) => acc.id === accordionOpenId);
+
+    if (hasThisAcc && validInputs) {
+      setAccordions((prev) =>
+        prev.map((item) => {
+          if (item.id !== accordionOpenId) return item;
+
+          return {
+            ...item,
+            title: accordionTitle,
+            content: item.content.map((content, index) =>
+              index === accordionContentIndex
+                ? {
+                    title: descTitle,
+                    text: accordionDesc,
+                  }
+                : content,
+            ),
+          };
+        }),
+      );
+      setError(false);
+    } else {
+      setError(true);
+    }
+  };
+
+  const removeAccordion = (accID: number) => {
+    const filteredAcc = accordions.filter((acc) => acc.id !== accID);
+    setAccordions(filteredAcc);
+  };
+
+  const removeSubAccordion = (subAccIndex: number) => {
+    setAccordions((prev) =>
+      prev.map((item) =>
+        item.id === accordionOpenId
+          ? {
+              ...item,
+              content: item.content.filter((_, index) => index !== subAccIndex),
+            }
+          : item,
+      ),
+    );
+    setAccordionContentIndex(0);
+  };
 
   return (
     <>
       <h2 className="text-2xl font-bold max-md:text-center md:text-3xl lg:text-4xl">
         General Information
       </h2>
-      <div className="">
-        <form
-          action=""
-          className="[&>div]:not-first:border-t-border py-12 [&_input]:shadow [&_input]:shadow-black/10 [&_input]:transition [&_input]:outline-none [&_input]:focus:border-black [&>div]:not-first:border-t"
-        >
-          <div className="items-center py-8">
-            <div className="flex justify-between max-md:flex-col xl:w-3/5">
-              <label
-                htmlFor="product-title"
-                className="text-xl font-semibold max-md:mb-6 lg:text-3xl"
-              >
-                Product Title
-              </label>
-              <input
-                type="text"
-                id="product-title"
-                value={title}
-                onChange={(e) => setTitle(e.target.value)}
-                className="border-border text-primary w-full basis-[45%] rounded-md border-2 p-2 placeholder:text-sm placeholder:text-black/30"
-                placeholder="Write a unique name for product"
-              />
-            </div>
+      <div className="[&>div]:not-first:border-t-border py-12 [&_input]:shadow [&_input]:shadow-black/10 [&_input]:transition [&_input]:outline-none [&_input]:focus:border-black [&>div]:not-first:border-t">
+        <div className="items-center py-8">
+          <div className="flex justify-between max-md:flex-col xl:w-3/5">
+            <label
+              htmlFor="product-title"
+              className="text-xl font-semibold max-md:mb-6 lg:text-3xl"
+            >
+              Product Title
+            </label>
+            <input
+              type="text"
+              id="product-title"
+              value={title}
+              onChange={(e) => setTitle(e.target.value)}
+              className="border-border text-primary w-full basis-[45%] rounded-md border-2 p-2 placeholder:text-sm placeholder:text-black/30"
+              placeholder="Write a unique name for product"
+            />
           </div>
-          <div className="">
-            <div className="flex justify-between py-8 max-md:flex-col xl:w-3/5">
-              <h3 className="text-xl font-semibold max-md:mb-6 lg:text-3xl">
-                Category
-              </h3>
-              <div className="flex w-full basis-[45%] flex-col gap-6 [&>div]:flex [&>div]:flex-col [&>div]:gap-2">
-                <div className="">
-                  <span className="text-sm">Category</span>
+        </div>
+        <div className="">
+          <div className="flex justify-between py-8 max-md:flex-col xl:w-3/5">
+            <h3 className="text-xl font-semibold max-md:mb-6 lg:text-3xl">
+              Category
+            </h3>
+            <div className="flex w-full basis-[45%] flex-col gap-6 [&>div]:flex [&>div]:flex-col [&>div]:gap-2">
+              <div className="">
+                <span className="text-sm">Category</span>
 
-                  <SelectHandler
-                    stClass="w-full border-border font-semibold"
-                    sgClass="bg-white"
-                    value={data?.category ?? ""}
-                    items={categoryItems}
-                  />
-                </div>
-                <div className="">
-                  <span className="text-sm">Brand</span>
-                  <SelectHandler
-                    stClass="w-full border-border font-semibold"
-                    sgClass="bg-white"
-                    value={data?.brand ?? ""}
-                    items={brandItems}
-                  />
-                </div>
-                <div className="">
-                  <Field className="w-full">
-                    <FieldLabel>Sub Category</FieldLabel>
-                    <TagsInput
-                      value={selectedCategories}
-                      readOnly
-                      onValueChange={(details) =>
-                        setSelectedCategories(details.value)
+                <SelectHandler
+                  stClass="w-full border-border font-semibold"
+                  sgClass="bg-white"
+                  value={category}
+                  items={categoryItems}
+                  onValueChange={(value) => setCategory(value ?? "")}
+                />
+              </div>
+              <div className="">
+                <span className="text-sm">Brand</span>
+                <SelectHandler
+                  stClass="w-full border-border font-semibold"
+                  sgClass="bg-white"
+                  value={brand}
+                  onValueChange={(value) => setBrand(value ?? "")}
+                  items={brandItems}
+                />
+              </div>
+              <div className="">
+                <Field className="w-full">
+                  <FieldLabel>Sub Category</FieldLabel>
+                  <TagsInput
+                    value={selectedCategories}
+                    readOnly
+                    onValueChange={(details) =>
+                      setSelectedCategories(details.value)
+                    }
+                    editable={false}
+                    className="w-full"
+                  >
+                    <TagsInputContext>
+                      {({ value }) =>
+                        value.map((tag, index) => (
+                          <TagsInputItem key={tag} index={index} value={tag}>
+                            {tag}
+                          </TagsInputItem>
+                        ))
                       }
-                      editable={false}
-                      className="w-full"
-                    >
-                      <TagsInputContext>
-                        {({ value }) =>
-                          value.map((tag, index) => (
-                            <TagsInputItem key={tag} index={index} value={tag}>
-                              {tag}
-                            </TagsInputItem>
-                          ))
-                        }
-                      </TagsInputContext>
-                    </TagsInput>
+                    </TagsInputContext>
+                  </TagsInput>
 
-                    <div className="flex flex-wrap gap-2">
-                      {subCategories
-                        .filter((item) => !selectedCategories.includes(item))
-                        .map((item) => (
-                          <button
-                            key={item}
-                            type="button"
-                            onClick={() =>
-                              setSelectedCategories((prev) => [...prev, item])
-                            }
-                            className="hover:bg-primary cursor-pointer rounded-md border px-3 py-1 text-sm transition hover:text-white"
-                          >
-                            + {item}
-                          </button>
-                        ))}
-                    </div>
-                  </Field>
-                </div>
+                  <div className="flex flex-wrap gap-2">
+                    {subCategories
+                      .filter((item) => !selectedCategories.includes(item))
+                      .map((item) => (
+                        <button
+                          key={item}
+                          type="button"
+                          onClick={() =>
+                            setSelectedCategories((prev) => [...prev, item])
+                          }
+                          className="hover:bg-primary cursor-pointer rounded-md border px-3 py-1 text-sm transition hover:text-white"
+                        >
+                          + {item}
+                        </button>
+                      ))}
+                  </div>
+                </Field>
               </div>
             </div>
           </div>
-          <div className="">
-            <div className="flex justify-between py-8 max-md:flex-col xl:w-3/5">
-              <label
-                htmlFor="product-stock"
-                className="text-xl font-semibold max-md:mb-6 lg:text-3xl"
-              >
-                Product stock
-              </label>
-              <input
-                type="number"
-                className="border-border basis-[45%] rounded-md border-2 p-2 placeholder:text-sm"
-                placeholder="100"
-                value={productStock}
-                onChange={(e) => setProductStock(e.target.value)}
-                id="product-stock"
-              />
-            </div>
+        </div>
+        <div className="">
+          <div className="flex justify-between py-8 max-md:flex-col xl:w-3/5">
+            <label
+              htmlFor="product-stock"
+              className="text-xl font-semibold max-md:mb-6 lg:text-3xl"
+            >
+              Product stock
+            </label>
+            <input
+              type="number"
+              className="border-border basis-[45%] rounded-md border-2 p-2 placeholder:text-sm"
+              placeholder="100"
+              value={productStock}
+              onChange={(e) => setProductStock(e.target.value)}
+              id="product-stock"
+            />
           </div>
-          <div className="py-8">
-            <span className="text-xl font-semibold max-md:mb-6 lg:text-3xl">
-              More Info (accordions)
-            </span>
-            <div className="my-16 flex w-full items-center justify-around gap-6 max-xl:flex-col-reverse">
-              <div className="flex w-full basis-[40%] flex-col gap-4">
-                <div className="mb-6 flex flex-col gap-2">
-                  <label htmlFor="accordion-title" className="text-md">
-                    Accordion Title
-                  </label>
-                  <input
-                    type="text"
-                    value={accordionTitle}
-                    onChange={(e) => setAccordionTitle(e.target.value)}
-                    id="accordion-title"
-                    className="border-border rounded-md border-2 p-2 placeholder:text-sm"
-                    placeholder="Accordion Title"
-                  />
-                </div>
-                <div className="mb-6 flex flex-col gap-2">
-                  <label htmlFor="description-title" className="text-md">
-                    Description Title
-                  </label>
-                  <input
-                    type="text"
-                    value={descTitle}
-                    onChange={(e) => setDescTitle(e.target.value)}
-                    id="description-title"
-                    className="border-border rounded-md border-2 p-2 placeholder:text-sm"
-                    placeholder="Description Title"
-                  />
-                </div>
-                <div className="flex flex-col gap-2">
-                  <label htmlFor="accordion-desc" className="text-md">
-                    Description
-                  </label>
-                  <textarea
-                    id="accordion-desc"
-                    value={accordionDesc}
-                    onChange={(e) => setAccordionDesc(e.target.value)}
-                    className="border-border rounded-md border-2 p-2 placeholder:text-sm"
-                    placeholder="Accordion Description"
-                  />
-                </div>
+        </div>
+        <div className="py-8">
+          <span className="text-xl font-semibold max-md:mb-6 lg:text-3xl">
+            More Info (accordions)
+          </span>
+          <div className="my-16 flex w-full items-center justify-around gap-6 max-xl:flex-col-reverse">
+            <div className="flex w-full basis-[40%] flex-col gap-4">
+              <div className="mb-6 flex flex-col gap-2">
+                <label htmlFor="accordion-title" className="text-md">
+                  Accordion Title
+                </label>
+                <input
+                  type="text"
+                  required
+                  value={accordionTitle}
+                  onChange={(e) => setAccordionTitle(e.target.value)}
+                  id="accordion-title"
+                  className="border-border rounded-md border-2 p-2 placeholder:text-sm"
+                  placeholder="Accordion Title"
+                />
               </div>
-              {data && (
-                <div className="min-w-0 max-md:w-full">
-                  <Accordion
-                    items={data?.more_information ?? []}
-                    setIndex={setAccordionContentIndex}
-                    setId={setAccorionOpenId}
-                    mode="edit"
-                  />
-                </div>
+              <div className="mb-6 flex flex-col gap-2">
+                <label htmlFor="description-title" className="text-md">
+                  Description Title
+                </label>
+                <input
+                  type="text"
+                  value={descTitle}
+                  required
+                  onChange={(e) => setDescTitle(e.target.value)}
+                  id="description-title"
+                  className="border-border rounded-md border-2 p-2 placeholder:text-sm"
+                  placeholder="Description Title"
+                />
+              </div>
+              <div className="flex flex-col gap-2">
+                <label htmlFor="accordion-desc" className="text-md">
+                  Description
+                </label>
+                <textarea
+                  id="accordion-desc"
+                  required
+                  value={accordionDesc}
+                  onChange={(e) => setAccordionDesc(e.target.value)}
+                  className="border-border rounded-md border-2 p-2 placeholder:text-sm"
+                  placeholder="Accordion Description"
+                />
+              </div>
+              {error && (
+                <p className="text-sm text-red-500">
+                  Please write down all the items.
+                </p>
               )}
             </div>
+            {accordions?.length !== 0 && (
+              <div className="w-full basis-[40%]">
+                <Accordion
+                  removeSubAccordion={removeSubAccordion}
+                  removeAccordion={removeAccordion}
+                  items={accordions}
+                  setIndex={setAccordionContentIndex}
+                  setId={setAccordionOpenId}
+                  mode="edit"
+                />
+              </div>
+            )}
           </div>
-        </form>
+          <div className="flex gap-4">
+            <button
+              type="button"
+              className="bg-primary hover:shadow-primary/20 cursor-pointer rounded-md p-2 px-4 text-white shadow-md transition hover:scale-105 active:scale-100"
+              onClick={addAccordion}
+            >
+              Add Accordion
+            </button>
+            {accordions.length !== 0 && (
+              <>
+                <button
+                  type="button"
+                  className="cursor-pointer rounded-md bg-green-500 p-2 px-4 text-white shadow-md transition hover:scale-105 hover:shadow-green-500/20 active:scale-100"
+                  onClick={updateAccordion}
+                >
+                  Update Accordion
+                </button>
+                <button
+                  type="button"
+                  className="cursor-pointer rounded-md bg-yellow-500 p-2 px-4 text-white shadow-md transition hover:scale-105 hover:shadow-yellow-500/20 active:scale-100"
+                  onClick={addSubAccordion}
+                >
+                  Add Sub Accordion
+                </button>
+              </>
+            )}
+          </div>
+        </div>
       </div>
     </>
   );
