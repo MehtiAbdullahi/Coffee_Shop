@@ -7,6 +7,8 @@ import React from "react";
 import { PiImageFill } from "react-icons/pi";
 
 const Preview = () => {
+  const product = useAppSelector((state) => state.product.product);
+
   const {
     thumbnail,
     images,
@@ -16,13 +18,13 @@ const Preview = () => {
     more_information,
     SKU,
     stock,
-  } = useAppSelector((state) => state.product.product ?? {});
+  } = product ?? {};
 
   return (
     <section className="container mx-auto my-12 px-2 xl:px-12">
       <div className="flex gap-12 max-lg:flex-col xl:gap-16">
         <div className="flex basis-[50%] flex-col gap-6">
-          {thumbnail ? (
+          {thumbnail?.length ? (
             <Motions x={-20} ease="soft" duration={1}>
               <img
                 src={thumbnail}
@@ -48,7 +50,7 @@ const Preview = () => {
             amount={0.9}
             classMotion="flex flex-wrap justify-between"
           >
-            {images ? (
+            {images?.length ? (
               images?.map((img, i) => (
                 <img
                   key={i}
@@ -74,7 +76,7 @@ const Preview = () => {
             amount={0.8}
             classMotion="flex flex-col gap-6"
           >
-            {title ? (
+            {title?.length ? (
               <h2 className="text-2xl font-bold text-wrap md:text-3xl">
                 {title}
               </h2>
@@ -85,7 +87,7 @@ const Preview = () => {
             )}
             <div className="flex gap-3">
               <span className="font-semibold">Price:</span>
-              {price ? (
+              {price?.length ? (
                 <span>${price}</span>
               ) : (
                 <span className="text-gray-400/50">No price is listed.</span>
@@ -93,7 +95,7 @@ const Preview = () => {
             </div>
             <div className="flex gap-3">
               <span className="font-semibold">SKU:</span>
-              {SKU ? (
+              {SKU?.length ? (
                 <span>{SKU}</span>
               ) : (
                 <span className="text-gray-400/50">No SKU is listed.</span>
@@ -105,9 +107,9 @@ const Preview = () => {
                 {description ? (
                   description
                 ) : (
-                  <p className="text-gray-400/50">
+                  <span className="text-gray-400/50">
                     No descriptions have been written yet.
-                  </p>
+                  </span>
                 )}
               </p>
             </div>

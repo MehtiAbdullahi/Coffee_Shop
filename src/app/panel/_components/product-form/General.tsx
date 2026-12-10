@@ -10,6 +10,10 @@ import SelectHandler from "../../add-product/_components/SelectHandler";
 import { ProductsType } from "@/types/products";
 import Accordion from "@/components/acordion/Acordion";
 import { MoreInformation } from "@/types/acordion";
+import { cn } from "cn";
+import { addProduct } from "@/redux/store/productSlice";
+import { useAppDispatch, useAppSelector } from "@/hooks/redux";
+import BtnLoader from "@/components/ui/BtnLoader";
 
 const subCategories = ["Espresso", "Latte", "Cappuccino", "Americano", "Mocha"];
 
@@ -48,25 +52,43 @@ const brandItems = [
 ];
 
 const General = ({ data }: { data?: ProductsType }) => {
-  const [title, setTitle] = useState(data?.title ?? "");
-  const [category, setCategory] = useState<string>(data?.category ?? "");
-  const [brand, setBrand] = useState<string>(data?.brand ?? "");
-  const [selectedCategories, setSelectedCategories] = useState<string[]>(
-    data?.sub_category ?? [],
-  );
-  const [productStock, setProductStock] = useState(data?.stock ?? "");
+  const dispatch = useAppDispatch();
+  const { product } = useAppSelector((state) => state.product);
+
+  const productTitle = data?.title ?? product?.title ?? "";
+  const productCategory = data?.category ?? product?.category ?? "";
+  const productBrand = data?.brand ?? product?.brand ?? "";
+  const productSubCategory = data?.sub_category ?? product?.sub_category ?? [];
+  const productStock = data?.stock ?? product?.stock ?? +"";
+  const productPrice = data?.price ?? product?.price ?? "";
+  const productSku = data?.SKU ?? product?.SKU ?? "";
+  const productMoreInfo =
+    data?.more_information ?? product?.more_information ?? [];
+
+  const [title, setTitle] = useState(productTitle);
+  const [category, setCategory] = useState<string>(productCategory);
+  const [brand, setBrand] = useState<string>(productBrand);
+  const [selectedCategories, setSelectedCategories] =
+    useState<string[]>(productSubCategory);
+  const [productStockState, setProductStockState] = useState(productStock);
+  const [productPriceState, setProductPriceState] = useState(productPrice);
+  const [productSkuState, setProductSkuState] = useState(productSku);
 
   const [accordionTitle, setAccordionTitle] = useState<string>("");
   const [descTitle, setDescTitle] = useState<string>("");
   const [accordionDesc, setAccordionDesc] = useState<string>("");
-  const [accordions, setAccordions] = useState<MoreInformation[]>(
-    data?.more_information ?? [],
-  );
+  const [accordions, setAccordions] =
+    useState<MoreInformation[]>(productMoreInfo);
 
   const [accordionOpenId, setAccordionOpenId] = useState<number | null>(1);
   const [accordionContentIndex, setAccordionContentIndex] = useState<number>(0);
 
-  const [error, setError] = useState(false);
+  const [error, setError] = useState({
+    accordion: false,
+    forms: false,
+  });
+
+  const [loading, setLoading] = useState(false);
 
   useEffect(() => {
     const currentAccordion = accordions.find(
@@ -101,9 +123,9 @@ const General = ({ data }: { data?: ProductsType }) => {
           ],
         },
       ]);
-      setError(false);
+      setError((prev) => ({ ...prev, forms: false }));
     } else {
-      setError(true);
+      setError((prev) => ({ ...prev, forms: true }));
     }
   };
 
@@ -118,19 +140,24 @@ const General = ({ data }: { data?: ProductsType }) => {
 
     setAccordionContentIndex(currentAccordion.content.length);
 
-    setAccordions((prev) =>
-      prev.map((item) =>
-        item.id === accordionOpenId
-          ? {
-              ...item,
-              content: [
-                ...item.content,
-                { title: descTitle, text: accordionDesc },
-              ],
-            }
-          : item,
-      ),
-    );
+    if (descTitle.length && accordionDesc.length) {
+      setAccordions((prev) =>
+        prev.map((item) =>
+          item.id === accordionOpenId
+            ? {
+                ...item,
+                content: [
+                  ...item.content,
+                  { title: descTitle, text: accordionDesc },
+                ],
+              }
+            : item,
+        ),
+      );
+      setError((prev) => ({ ...prev, accordion: false }));
+    } else {
+      setError((prev) => ({ ...prev, accordion: true }));
+    }
   };
 
   const updateAccordion = () => {
@@ -155,9 +182,9 @@ const General = ({ data }: { data?: ProductsType }) => {
           };
         }),
       );
-      setError(false);
+      setError((prev) => ({ ...prev, accordion: false }));
     } else {
-      setError(true);
+      setError((prev) => ({ ...prev, accordion: true }));
     }
   };
 
@@ -180,12 +207,37 @@ const General = ({ data }: { data?: ProductsType }) => {
     setAccordionContentIndex(0);
   };
 
+  const saveHander = () => {
+    setLoading(true);
+    dispatch(
+      addProduct({
+        title,
+        category,
+        price: productPriceState,
+        brand,
+        SKU: productSkuState,
+        sub_category: selectedCategories,
+        stock: productStockState,
+        more_information: accordions,
+      }),
+    );
+    setTimeout(() => {
+      setLoading(false);
+    }, 1000);
+  };
+
   return (
     <>
       <h2 className="text-2xl font-bold max-md:text-center md:text-3xl lg:text-4xl">
         General Information
       </h2>
-      <div className="[&>div]:not-first:border-t-border py-12 [&_input]:shadow [&_input]:shadow-black/10 [&_input]:transition [&_input]:outline-none [&_input]:focus:border-black [&>div]:not-first:border-t">
+      <div
+        className={cn(
+          "py-12",
+          "[&_input]:shadow [&_input]:shadow-black/10 [&_input]:transition [&_input]:outline-none [&_input]:focus:border-black",
+          "[&>div]:not-first:border-t-border [&>div]:not-first:border-t",
+        )}
+      >
         <div className="items-center py-8">
           <div className="flex justify-between max-md:flex-col xl:w-3/5">
             <label
@@ -287,8 +339,45 @@ const General = ({ data }: { data?: ProductsType }) => {
               type="number"
               className="border-border basis-[45%] rounded-md border-2 p-2 placeholder:text-sm"
               placeholder="100"
-              value={productStock}
-              onChange={(e) => setProductStock(e.target.value)}
+              min={0}
+              value={productStockState}
+              onChange={(e) => setProductStockState(Number(e.target.value))}
+              id="product-stock"
+            />
+          </div>
+        </div>
+        <div className="">
+          <div className="flex justify-between py-8 max-md:flex-col xl:w-3/5">
+            <label
+              htmlFor="product-stock"
+              className="text-xl font-semibold max-md:mb-6 lg:text-3xl"
+            >
+              Product Price
+            </label>
+            <input
+              type="number"
+              className="border-border basis-[45%] rounded-md border-2 p-2 placeholder:text-sm"
+              placeholder="50$"
+              value={productPriceState}
+              onChange={(e) => setProductPriceState(e.target.value)}
+              id="product-stock"
+            />
+          </div>
+        </div>
+        <div className="">
+          <div className="flex justify-between py-8 max-md:flex-col xl:w-3/5">
+            <label
+              htmlFor="product-stock"
+              className="text-xl font-semibold max-md:mb-6 lg:text-3xl"
+            >
+              Product SKU
+            </label>
+            <input
+              type="text"
+              className="border-border basis-[45%] rounded-md border-2 p-2 placeholder:text-sm"
+              placeholder="COFF-ARA-350"
+              value={productSkuState}
+              onChange={(e) => setProductSkuState(e.target.value)}
               id="product-stock"
             />
           </div>
@@ -340,7 +429,7 @@ const General = ({ data }: { data?: ProductsType }) => {
                   placeholder="Accordion Description"
                 />
               </div>
-              {error && (
+              {error.accordion && (
                 <p className="text-sm text-red-500">
                   Please write down all the items.
                 </p>
@@ -386,6 +475,14 @@ const General = ({ data }: { data?: ProductsType }) => {
               </>
             )}
           </div>
+        </div>
+        <div
+          onClick={saveHander}
+          className="flex items-center justify-center py-12 text-center"
+        >
+          <button className="cursor-pointer rounded-md bg-green-600 px-6 py-2 text-white shadow-md transition hover:scale-105 hover:shadow-green-600/30 active:scale-100">
+            {loading ? <BtnLoader size="sm" /> : "Save"}
+          </button>
         </div>
       </div>
     </>
