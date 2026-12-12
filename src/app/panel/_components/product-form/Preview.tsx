@@ -1,8 +1,6 @@
 import Accordion from "@/components/acordion/Acordion";
 import { Motions } from "@/components/motions/Motions";
 import { useAppSelector } from "@/hooks/redux";
-import React from "react";
-
 // Icons
 import { PiImageFill } from "react-icons/pi";
 

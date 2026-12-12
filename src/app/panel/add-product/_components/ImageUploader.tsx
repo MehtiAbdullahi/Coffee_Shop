@@ -1,10 +1,21 @@
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 
 import UploadCloud from "@/assets/icons/upload-cloud.svg";
 import { cn } from "cn";
 
-const ImageUploader = () => {
-  const [file, setFile] = useState<File | null>(null);
+interface ImageUploaderProps {
+  files: File[];
+  onChange: (files: File[]) => void;
+  maxFiles?: number;
+}
+
+const ImageUploader = ({
+  files,
+  onChange,
+  maxFiles = 1,
+}: ImageUploaderProps) => {
+  const inputId = React.useId();
+
   const [isDragging, setIsDragging] = useState<boolean>(false);
 
   const handleFile = (file: File | undefined) => {
@@ -15,7 +26,16 @@ const ImageUploader = () => {
       return;
     }
 
-    setFile(file);
+    if (files.length >= maxFiles) {
+      alert(`You can upload maximum ${maxFiles} images!`);
+      return;
+    }
+
+    if (maxFiles > 1) {
+      onChange([...files, file]);
+    } else {
+      onChange([file]);
+    }
   };
 
   const handleDragOver = (e: React.DragEvent<HTMLDivElement>) => {
@@ -38,7 +58,13 @@ const ImageUploader = () => {
 
   const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     handleFile(e.target.files?.[0]);
+    e.target.value = "";
   };
+
+  useEffect(() => {
+    console.log("FILES CHANGED:", files);
+    console.log("FILES LENGTH:", files.length);
+  }, [files]);
 
   return (
     <div className="flex justify-center">
@@ -61,25 +87,21 @@ const ImageUploader = () => {
           </p>
         </div>
         <label
-          htmlFor="thumbnail-brows"
+          htmlFor={inputId}
           className={cn(
             "flex cursor-pointer rounded-md bg-black px-4 py-2 text-white transition hover:scale-105 active:scale-100",
             isDragging && "bg-white text-black",
           )}
         >
           <input
-            id="thumbnail-brows"
+            id={inputId}
             type="file"
             accept="image/webp"
             className="hidden"
             onChange={handleChange}
           />
-          <span className="text-sm font-medium text-center">
-            {isDragging
-              ? "Drop your file here"
-              : file
-                ? file.name
-                : "Drag & Drop | Browse File"}
+          <span className="text-center text-sm font-medium">
+            {isDragging ? "Drop" : "Drag & Drop | Browse File"}
           </span>
         </label>
       </div>
