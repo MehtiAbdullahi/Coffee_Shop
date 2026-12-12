@@ -1,5 +1,6 @@
 import Accordion from "@/components/acordion/Acordion";
 import { Motions } from "@/components/motions/Motions";
+import RenderDescription from "@/components/rich-text-editor/RenderDescription";
 import { useAppSelector } from "@/hooks/redux";
 // Icons
 import { PiImageFill } from "react-icons/pi";
@@ -101,9 +102,9 @@ const Preview = () => {
             </div>
             <div className="flex flex-col gap-3">
               <span className="font-semibold">Description:</span>
-              <p className="leading-8">
+              <p className="max-h-100 overflow-y-auto leading-8">
                 {description ? (
-                  description
+                  <RenderDescription content={description} />
                 ) : (
                   <span className="text-gray-400/50">
                     No descriptions have been written yet.
