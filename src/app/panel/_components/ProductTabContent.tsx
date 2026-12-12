@@ -15,8 +15,10 @@ const ProductTabContent = ({ product }: { product?: ProductsType }) => {
   const activeTab = searchParams.get("tab") || "General";
 
   useEffect(() => {
-    dispatch(addProduct(product));
-  }, [product]);
+    if (product) {
+      dispatch(addProduct(product));
+    }
+  }, [product, dispatch]);
 
   const renderActiveTab = () => {
     switch (activeTab) {

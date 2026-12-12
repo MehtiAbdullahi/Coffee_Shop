@@ -2,7 +2,7 @@ import { ProductsType } from "@/types/products";
 import { createSlice, PayloadAction } from "@reduxjs/toolkit";
 
 interface initialStateType {
-  product: ProductsType;
+  product: Partial<ProductsType>;
 }
 
 const initialState: initialStateType = {
@@ -13,7 +13,7 @@ const ProductSlice = createSlice({
   name: "editProduct",
   initialState,
   reducers: {
-    addProduct(state, action: PayloadAction<ProductsType>) {
+    addProduct(state, action: PayloadAction<Partial<ProductsType>>) {
       state.product = {
         ...state.product,
         ...action.payload,
