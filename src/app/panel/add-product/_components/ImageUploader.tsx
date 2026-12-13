@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from "react";
+import React, { useState } from "react";
 
 import UploadCloud from "@/assets/icons/upload-cloud.svg";
 import { cn } from "cn";
@@ -16,26 +16,38 @@ const ImageUploader = ({
 }: ImageUploaderProps) => {
   const inputId = React.useId();
 
-  const [isDragging, setIsDragging] = useState<boolean>(false);
+  const [isDragging, setIsDragging] = useState(false);
 
-  const handleFile = (file: File | undefined) => {
-    if (!file) return;
+  const handleFiles = (selectedFiles: FileList | File[]) => {
+    const validFiles = Array.from(selectedFiles).filter(
+      (file) => file.type === "image/webp",
+    );
 
-    if (file.type !== "image/webp") {
+    if (validFiles.length !== selectedFiles.length) {
       alert("Only WEBP files are allowed!");
+    }
+
+    if (maxFiles === 1) {
+      if (validFiles.length > 0) {
+        onChange([validFiles[0]]);
+      }
       return;
     }
 
-    if (files.length >= maxFiles) {
+    const remainingSlots = maxFiles - files.length;
+
+    if (remainingSlots <= 0) {
       alert(`You can upload maximum ${maxFiles} images!`);
       return;
     }
 
-    if (maxFiles > 1) {
-      onChange([...files, file]);
-    } else {
-      onChange([file]);
+    const acceptedFiles = validFiles.slice(0, remainingSlots);
+
+    if (validFiles.length > remainingSlots) {
+      alert(`You can upload maximum ${maxFiles} images!`);
     }
+
+    onChange([...files, ...acceptedFiles]);
   };
 
   const handleDragOver = (e: React.DragEvent<HTMLDivElement>) => {
@@ -52,19 +64,16 @@ const ImageUploader = ({
     e.preventDefault();
     setIsDragging(false);
 
-    const droppedFile = e.dataTransfer.files[0];
-    handleFile(droppedFile);
+    handleFiles(e.dataTransfer.files);
   };
 
   const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
-    handleFile(e.target.files?.[0]);
+    if (e.target.files) {
+      handleFiles(e.target.files);
+    }
+
     e.target.value = "";
   };
-
-  useEffect(() => {
-    console.log("FILES CHANGED:", files);
-    console.log("FILES LENGTH:", files.length);
-  }, [files]);
 
   return (
     <div className="flex justify-center">
@@ -79,13 +88,18 @@ const ImageUploader = ({
         )}
       >
         <UploadCloud />
+
         <div className="my-6 flex flex-col items-center justify-center gap-2 text-center">
-          <p className="text-xl font-bold">Click to upload or drag and drop</p>
+          <p className="text-xl font-bold">
+            Click to upload or drag and drop
+          </p>
+
           <p>
-            Allowed format only:
+            Allowed format only:{" "}
             <span className="text-5d87ff font-medium">Webp</span>
           </p>
         </div>
+
         <label
           htmlFor={inputId}
           className={cn(
@@ -97,9 +111,11 @@ const ImageUploader = ({
             id={inputId}
             type="file"
             accept="image/webp"
+            multiple={maxFiles > 1}
             className="hidden"
             onChange={handleChange}
           />
+
           <span className="text-center text-sm font-medium">
             {isDragging ? "Drop" : "Drag & Drop | Browse File"}
           </span>

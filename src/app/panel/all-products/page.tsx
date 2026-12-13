@@ -1,5 +1,5 @@
 import ProductBox from "@/components/product-box/ProductBox";
-import { getProducts } from "@/services/products";
+import { getProducts } from "@/services/products/products";
 import React from "react";
 
 const AllProduct = async () => {
@@ -10,7 +10,7 @@ const AllProduct = async () => {
       <h1 className="text-3xl font-bold">All Products</h1>
       <div className="my-6 grid grid-cols-2 sm:grid-cols-3 xl:grid-cols-4">
         {products.map((p) => (
-          <ProductBox edit {...p} key={p.id}/>
+          <ProductBox edit {...p} key={p.id} />
         ))}
       </div>
     </section>

@@ -1,6 +1,6 @@
 import Tabs from "../../_components/Tabs";
 import ProductTabContent from "../../_components/ProductTabContent";
-import { getProducts } from "@/services/products";
+import { getProducts } from "@/services/products/products";
 
 interface Props {
   params: Promise<{
@@ -13,7 +13,7 @@ const EditProduct = async ({ params }: Props) => {
   const { id } = await params;
 
   const products = await getProducts();
-  const currentProduct = products.find((p) => p.id === Number(id))
+  const currentProduct = products.find((p) => p.id === Number(id));
 
   return (
     <section className="container mx-auto max-w-[1800px] px-2 md:px-8 lg:px-12">
@@ -24,7 +24,7 @@ const EditProduct = async ({ params }: Props) => {
         </div>
       </div>
       <div className="">
-        <ProductTabContent product={currentProduct}/>
+        <ProductTabContent product={currentProduct} />
       </div>
     </section>
   );

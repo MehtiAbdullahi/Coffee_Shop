@@ -6,6 +6,7 @@ import { getSession } from "@/services/session";
 import Providers from "@/redux/Providers";
 import AuthProvider from "@/redux/AuthProvider";
 import ScrollToTop from "@/components/scroll-to-top/ScrollToTop";
+import { Toaster } from "sonner";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -36,7 +37,9 @@ export default async function RootLayout({ children }: LayoutProps<"/">) {
         <Providers>
           <AuthProvider initialUser={session}>
             <ScrollToTop />
-            {children}</AuthProvider>
+            <Toaster position="top-right" richColors />
+            {children}
+          </AuthProvider>
         </Providers>
       </body>
     </html>

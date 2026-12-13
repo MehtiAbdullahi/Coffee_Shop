@@ -1,5 +1,5 @@
 import React from "react";
-import { getProducts } from "@/services/products";
+import { getProducts } from "@/services/products/products";
 import ProductsPage from "./_components/ProductsPage";
 
 const ShopPage = async () => {

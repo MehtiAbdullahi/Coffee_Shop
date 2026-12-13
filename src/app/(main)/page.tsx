@@ -7,7 +7,7 @@ import LastNews from "@/components/landing-page/last-news/LastNews";
 import Hero from "@/components/landing-page/hero/Hero";
 import Gallery from "@/components/landing-page/gallery/Gallery";
 import ProductShop from "@/components/landing-page/product-shop/ProductShop";
-import { getProducts } from "@/services/products";
+import { getProducts } from "@/services/products/products";
 
 const HeroPage = async () => {
   const products = await getProducts();

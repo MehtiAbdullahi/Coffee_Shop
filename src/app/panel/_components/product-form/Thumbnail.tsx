@@ -1,51 +1,51 @@
-import React, { useEffect, useState } from "react";
+import React, { useState } from "react";
 import ImageUploader from "../../add-product/_components/ImageUploader";
 import { ProductsType } from "@/types/products";
 import BtnLoader from "@/components/ui/BtnLoader";
 import { useAppDispatch, useAppSelector } from "@/hooks/redux";
-import { addProduct } from "@/redux/store/productSlice";
+import {
+  addProduct,
+  setImages,
+  setImageUrl,
+  setThumbnail,
+  setThumbnailUrl,
+} from "@/redux/store/productSlice";
 
 // Icons
 import { IoIosCloseCircleOutline } from "react-icons/io";
 
 const Thumnail = ({ data }: { data?: ProductsType }) => {
-  const product = useAppSelector((state) => state.product.product);
+  const { thumbnail, images, thumbnailUrl, imagesUrl } = useAppSelector(
+    (state) => state.product,
+  );
   const dispatch = useAppDispatch();
-
-  const [thumbnail, setThumbnail] = useState<File | null>(null);
-  const [images, setImages] = useState<File[]>([]);
-  const [urlThumbnail, setUrlThumbnail] = useState("");
-  const [urlsImages, setUrlsImages] = useState<string[]>([]);
 
   const [loading, setLoading] = useState(false);
 
-  useEffect(() => {
-    if (!thumbnail) return;
+  const thumbnailHandler = (files: File[]) => {
+    const file = files[0] ?? null;
 
-    const url = URL.createObjectURL(thumbnail);
+    if (thumbnailUrl) {
+      URL.revokeObjectURL(thumbnailUrl);
+    }
 
-    setUrlThumbnail(url);
-  }, [thumbnail]);
+    dispatch(setThumbnail(file));
+    dispatch(setThumbnailUrl(file ? URL.createObjectURL(file) : ""));
+  };
 
-  useEffect(() => {
-    if (images.length === 0) return;
+  const imagesHandler = (files: File[]) => {
+    imagesUrl.forEach((url) => URL.revokeObjectURL(url));
 
-    const urls = images.map((img) => URL.createObjectURL(img));
-
-    setUrlsImages(urls);
-  }, [images]);
-
-  useEffect(() => {
-    setUrlThumbnail(product?.thumbnail ?? "");
-    setUrlsImages(product?.images ?? []);
-  }, [product?.thumbnail, product?.images]);
+    dispatch(setImages(files));
+    dispatch(setImageUrl(files.map((file) => URL.createObjectURL(file))));
+  };
 
   const saveHander = () => {
     setLoading(true);
     dispatch(
       addProduct({
-        thumbnail: urlThumbnail,
-        images: urlsImages,
+        thumbnail: thumbnailUrl,
+        images: imagesUrl,
       }),
     );
     setTimeout(() => {
@@ -67,7 +67,7 @@ const Thumnail = ({ data }: { data?: ProductsType }) => {
             <div className={data && "md:min-w-96"}>
               <ImageUploader
                 files={thumbnail ? [thumbnail] : []}
-                onChange={(file) => setThumbnail(file[0] ?? null)}
+                onChange={(file) => thumbnailHandler(file)}
               />
             </div>
             {data ? (
@@ -88,17 +88,21 @@ const Thumnail = ({ data }: { data?: ProductsType }) => {
                 </span>
               </div>
             ) : (
-              urlThumbnail && (
+              thumbnailUrl && (
                 <div className="group relative flex justify-between gap-4 bg-white p-2">
                   <img
-                    src={urlThumbnail}
+                    src={thumbnailUrl}
                     alt="Product-Thumbnail"
                     className="h-full max-w-30 min-w-0 transition hover:scale-105"
                   />
                   <span
                     onClick={() => {
-                      setThumbnail(null);
-                      setUrlThumbnail("");
+                      if (thumbnailUrl) {
+                        URL.revokeObjectURL(thumbnailUrl);
+                      }
+
+                      dispatch(setThumbnail(null));
+                      dispatch(setThumbnailUrl(""));
                     }}
                     className="absolute -top-1 -left-1 rounded-full bg-red-500 transition group-hover:flex hover:scale-105 lg:hidden"
                   >
@@ -117,7 +121,11 @@ const Thumnail = ({ data }: { data?: ProductsType }) => {
             <h3 className="mb-12 text-xl font-semibold max-md:mb-6 lg:text-3xl">
               Add More Product Photos*
             </h3>
-            <ImageUploader files={images} onChange={setImages} maxFiles={3} />
+            <ImageUploader
+              files={images}
+              onChange={(files) => imagesHandler(files)}
+              maxFiles={3}
+            />
           </div>
           {data ? (
             <div className="mt-16 flex flex-wrap justify-center gap-4">
@@ -141,9 +149,9 @@ const Thumnail = ({ data }: { data?: ProductsType }) => {
               ))}
             </div>
           ) : (
-            urlsImages && (
+            imagesUrl.length > 0 && (
               <div className="mt-16 flex flex-wrap justify-center gap-4">
-                {urlsImages?.map((img, i) => (
+                {imagesUrl?.map((img, i) => (
                   <div
                     key={i}
                     className="group border-border relative flex items-center justify-center rounded-md border bg-white"
@@ -155,14 +163,17 @@ const Thumnail = ({ data }: { data?: ProductsType }) => {
                     />
                     <span
                       onClick={() => {
-                        const imagesState = images.filter(
-                          (_, index) => index !== i,
+                        URL.revokeObjectURL(imagesUrl[i]);
+
+                        dispatch(
+                          setImages(images.filter((_, index) => index !== i)),
                         );
-                        setImages(imagesState);
-                        const urlsImagesState = urlsImages.filter(
-                          (_, index) => index !== i,
+
+                        dispatch(
+                          setImageUrl(
+                            imagesUrl.filter((_, index) => index !== i),
+                          ),
                         );
-                        setUrlsImages(urlsImagesState);
                       }}
                       className="absolute -top-2 -left-2 rounded-full bg-red-500 transition group-hover:flex hover:scale-105 lg:hidden"
                     >
