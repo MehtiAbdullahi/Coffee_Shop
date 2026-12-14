@@ -6,36 +6,55 @@ import Thumbnail from "./product-form/Thumbnail";
 import Description from "./product-form/Description";
 import { ProductsType } from "@/types/products";
 import Preview from "./product-form/Preview";
-import { useAppDispatch } from "@/hooks/redux";
-import { addProduct } from "@/redux/store/productSlice";
+import { useAppDispatch, useAppSelector } from "@/hooks/redux";
+import { addProduct, resetProduct } from "@/redux/store/productSlice";
+
+export type modeType = "edit" | "create";
 
 const ProductTabContent = ({ product }: { product?: ProductsType }) => {
   const dispatch = useAppDispatch();
+  const { id } = useAppSelector((state) => state.product.product);
   const searchParams = useSearchParams();
   const activeTab = searchParams.get("tab") || "General";
+  const isReady = product ? product.id === id : !id;
 
   useEffect(() => {
+    if (isReady) return;
+
+    dispatch(resetProduct());
     if (product) {
       dispatch(addProduct(product));
     }
-  }, [product, dispatch]);
+  }, [isReady, product, dispatch]);
+
+  const isEdit = Boolean(product);
+
+  useEffect(() => {
+    if (!isEdit) return;
+
+    return () => {
+      dispatch(resetProduct());
+    };
+  }, [isEdit, dispatch]);
+
+  if (!isReady) return null;
 
   const renderActiveTab = () => {
     switch (activeTab) {
       case "General":
-        return <General data={product} />;
+        return <General />;
 
       case "Thumbnail":
-        return <Thumbnail data={product} />;
+        return <Thumbnail />;
 
       case "Description":
-        return <Description data={product} />;
+        return <Description />;
 
       case "Preview":
-        return <Preview />;
+        return <Preview mode={product ? "edit" : "create"} />;
 
       default:
-        return <General data={product} />;
+        return <General />;
     }
   };
 

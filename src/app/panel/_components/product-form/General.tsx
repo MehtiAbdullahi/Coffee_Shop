@@ -7,11 +7,10 @@ import {
   TagsInputItem,
 } from "@/components/ui/tags-input";
 import SelectHandler from "../../add-product/_components/SelectHandler";
-import { ProductsType } from "@/types/products";
 import Accordion from "@/components/acordion/Acordion";
 import { MoreInformation } from "@/types/acordion";
 import { cn } from "cn";
-import { addProduct } from "@/redux/store/productSlice";
+import { addProduct, resetProduct } from "@/redux/store/productSlice";
 import { useAppDispatch, useAppSelector } from "@/hooks/redux";
 import BtnLoader from "@/components/ui/BtnLoader";
 
@@ -51,34 +50,22 @@ const brandItems = [
   { label: "Death Wish Coffee", value: "death-wish" },
 ];
 
-const General = ({ data }: { data?: ProductsType }) => {
+const General = () => {
   const dispatch = useAppDispatch();
-  const { product } = useAppSelector((state) => state.product);
+  const product = useAppSelector((state) => state.product.product);
 
-  const productTitle = data?.title ?? product?.title ?? "";
-  const productCategory = data?.category ?? product?.category ?? "";
-  const productBrand = data?.brand ?? product?.brand ?? "";
-  const productSubCategory = data?.sub_category ?? product?.sub_category ?? [];
-  const productStock = data?.stock ?? product?.stock ?? +"";
-  const productPrice = data?.price ?? product?.price ?? "";
-  const productSku = data?.SKU ?? product?.SKU ?? "";
-  const productMoreInfo =
-    data?.more_information ?? product?.more_information ?? [];
-
-  const [title, setTitle] = useState(productTitle);
-  const [category, setCategory] = useState<string>(productCategory);
-  const [brand, setBrand] = useState<string>(productBrand);
-  const [selectedCategories, setSelectedCategories] =
-    useState<string[]>(productSubCategory);
-  const [productStockState, setProductStockState] = useState(productStock);
-  const [productPriceState, setProductPriceState] = useState(productPrice);
-  const [productSkuState, setProductSkuState] = useState(productSku);
+  const [title, setTitle] = useState("");
+  const [category, setCategory] = useState<string>("");
+  const [brand, setBrand] = useState<string>("");
+  const [selectedCategories, setSelectedCategories] = useState<string[]>([]);
+  const [productStock, setProductStock] = useState(+"");
+  const [productPrice, setProductPrice] = useState("");
+  const [productSku, setProductSku] = useState("");
 
   const [accordionTitle, setAccordionTitle] = useState<string>("");
   const [descTitle, setDescTitle] = useState<string>("");
   const [accordionDesc, setAccordionDesc] = useState<string>("");
-  const [accordions, setAccordions] =
-    useState<MoreInformation[]>(productMoreInfo);
+  const [accordions, setAccordions] = useState<MoreInformation[]>([]);
 
   const [accordionOpenId, setAccordionOpenId] = useState<number | null>(1);
   const [accordionContentIndex, setAccordionContentIndex] = useState<number>(0);
@@ -89,6 +76,17 @@ const General = ({ data }: { data?: ProductsType }) => {
   });
 
   const [loading, setLoading] = useState(false);
+
+  useEffect(() => {
+    setTitle(product?.title ?? "");
+    setCategory(product?.category ?? "");
+    setBrand(product?.brand ?? "");
+    setSelectedCategories(product?.sub_category ?? []);
+    setProductStock(product?.stock ?? +"");
+    setProductPrice(product?.price ?? "");
+    setProductSku(product?.SKU ?? "");
+    setAccordions(product?.more_information ?? []);
+  }, [product]);
 
   useEffect(() => {
     const currentAccordion = accordions.find(
@@ -213,11 +211,11 @@ const General = ({ data }: { data?: ProductsType }) => {
       addProduct({
         title,
         category,
-        price: productPriceState,
+        price: productPrice,
         brand,
-        SKU: productSkuState,
+        SKU: productSku,
         sub_category: selectedCategories,
-        stock: productStockState,
+        stock: productStock,
         more_information: accordions,
       }),
     );
@@ -340,8 +338,8 @@ const General = ({ data }: { data?: ProductsType }) => {
               className="border-border basis-[45%] rounded-md border-2 p-2 placeholder:text-sm"
               placeholder="100"
               min={0}
-              value={productStockState}
-              onChange={(e) => setProductStockState(Number(e.target.value))}
+              value={productStock}
+              onChange={(e) => setProductStock(Number(e.target.value))}
               id="product-stock"
             />
           </div>
@@ -358,8 +356,8 @@ const General = ({ data }: { data?: ProductsType }) => {
               type="number"
               className="border-border basis-[45%] rounded-md border-2 p-2 placeholder:text-sm"
               placeholder="50$"
-              value={productPriceState}
-              onChange={(e) => setProductPriceState(e.target.value)}
+              value={productPrice}
+              onChange={(e) => setProductPrice(e.target.value)}
               id="product-stock"
             />
           </div>
@@ -376,8 +374,8 @@ const General = ({ data }: { data?: ProductsType }) => {
               type="text"
               className="border-border basis-[45%] rounded-md border-2 p-2 placeholder:text-sm"
               placeholder="COFF-ARA-350"
-              value={productSkuState}
-              onChange={(e) => setProductSkuState(e.target.value)}
+              value={productSku}
+              onChange={(e) => setProductSku(e.target.value)}
               id="product-stock"
             />
           </div>

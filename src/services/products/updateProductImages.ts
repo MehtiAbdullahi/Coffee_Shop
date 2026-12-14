@@ -2,8 +2,8 @@ import { createClient } from "@/lib/supabase/client";
 
 interface UpdateProductImagesProps {
   productId: number;
-  thumbnail: string;
-  images: string[];
+  thumbnail?: string;
+  images?: string[];
 }
 
 export const updateProductImages = async ({

@@ -3,7 +3,7 @@ import { createSlice, PayloadAction } from "@reduxjs/toolkit";
 
 interface ProductState {
   product: Partial<ProductsType>;
-  thumbnail: File | null;
+  thumbnail?: File | null;
   images: File[];
   thumbnailUrl: string;
   imagesUrl: string[];

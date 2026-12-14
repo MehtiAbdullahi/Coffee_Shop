@@ -4,7 +4,6 @@ import { ProductsType } from "@/types/products";
 import BtnLoader from "@/components/ui/BtnLoader";
 import { useAppDispatch, useAppSelector } from "@/hooks/redux";
 import {
-  addProduct,
   setImages,
   setImageUrl,
   setThumbnail,
@@ -42,12 +41,8 @@ const Thumnail = ({ data }: { data?: ProductsType }) => {
 
   const saveHander = () => {
     setLoading(true);
-    dispatch(
-      addProduct({
-        thumbnail: thumbnailUrl,
-        images: imagesUrl,
-      }),
-    );
+    dispatch(setThumbnailUrl(thumbnailUrl));
+    dispatch(setImageUrl(imagesUrl));
     setTimeout(() => {
       setLoading(false);
     }, 1000);
@@ -93,7 +88,7 @@ const Thumnail = ({ data }: { data?: ProductsType }) => {
                   <img
                     src={thumbnailUrl}
                     alt="Product-Thumbnail"
-                    className="h-full max-w-30 min-w-0 transition hover:scale-105"
+                    className="h-auto w-48 transition"
                   />
                   <span
                     onClick={() => {

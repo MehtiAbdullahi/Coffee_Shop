@@ -13,8 +13,14 @@ import { useState } from "react";
 import { PiImageFill } from "react-icons/pi";
 
 import { toast } from "sonner";
+import { modeType } from "../ProductTabContent";
+import { updateProduct } from "@/services/products/updateProduct";
 
-const Preview = () => {
+interface previewProps {
+  mode: modeType;
+}
+
+const Preview = ({ mode }: previewProps) => {
   const router = useRouter();
 
   const dispatch = useAppDispatch();
@@ -54,6 +60,9 @@ const Preview = () => {
       if (updatedProduct) {
         toast.success("Product created successfully!");
       }
+
+      router.push("/panel/all-products");
+      resetForm();
     } catch (error) {
       console.error("Create Product Error:", error);
 
@@ -64,8 +73,57 @@ const Preview = () => {
       );
     } finally {
       setLoading(false);
-      router.push("/panel/all-products");
+    }
+  };
+
+  const updateProductHandler = async (): Promise<void> => {
+    if (loading) return;
+
+    const productId = product.id;
+
+    if (!productId) {
+      toast.error("Product Id missing");
+      return;
+    }
+
+    setLoading(true);
+
+    try {
+      if (thumbnail || images.length) {
+        const uploaded = await uploadProductImages({
+          productId,
+          thumbnail,
+          images,
+        });
+
+        await updateProductImages({
+          productId,
+          thumbnail: uploaded.thumbnail,
+          images: images.length ? uploaded.images : undefined,
+        });
+      }
+
+      const updatedProduct = await updateProduct({
+        productId,
+        product,
+      });
+
+      if (updatedProduct) {
+        toast.success("Product updated successfully!");
+      }
+
       resetForm();
+      router.push("/panel/all-products");
+    } catch (error) {
+      console.error("Update Product Error:", error);
+
+      toast.error(
+        error instanceof Error
+          ? error.message
+          : "Something went wrong while updeating the product.",
+      );
+    } finally {
+      setLoading(false);
     }
   };
 
@@ -81,14 +139,17 @@ const Preview = () => {
     dispatch(resetProduct());
   };
 
+  const previewThumbnail = thumbnailUrl || product.thumbnail;
+  const previewImages = imagesUrl?.length ? imagesUrl : (product.images ?? []);
+
   return (
     <section className="container mx-auto my-12 px-2 xl:px-12">
       <div className="flex gap-12 max-lg:flex-col xl:gap-16">
         <div className="flex basis-[50%] flex-col gap-6">
-          {thumbnailUrl?.length ? (
+          {previewThumbnail?.length ? (
             <Motions ease="smooth" x={-20} duration={0.3}>
               <img
-                src={thumbnailUrl}
+                src={previewThumbnail}
                 alt="product"
                 className="border-border h-auto w-full rounded-2xl border"
               />
@@ -112,15 +173,17 @@ const Preview = () => {
             amount={0.9}
             classMotion="flex flex-wrap justify-between"
           >
-            {imagesUrl?.length ? (
-              imagesUrl?.map((img, i) => (
-                <img
-                  key={i}
-                  src={img}
-                  className="border-border h-40 w-32 rounded-md border bg-white object-contain p-2 max-[450px]:w-20 sm:w-42 md:w-52 lg:w-32 xl:w-44 2xl:w-52"
-                  alt="product"
-                />
-              ))
+            {previewImages?.length ? (
+              <>
+                {previewImages?.map((img, i) => (
+                  <img
+                    key={i}
+                    src={img}
+                    className="border-border h-40 w-32 rounded-md border bg-white object-contain p-2 max-[450px]:w-20 sm:w-42 md:w-52 lg:w-32 xl:w-44 2xl:w-52"
+                    alt="product"
+                  />
+                ))}
+              </>
             ) : (
               <div className="border-border flex w-full flex-col items-center rounded-md border p-4">
                 <PiImageFill size={30} />
@@ -210,20 +273,37 @@ const Preview = () => {
         </div>
       </div>
       <div className="border-border my-12 flex items-center justify-center border-t py-12 text-center">
-        <Motions classMotion="" delay={0.25} duration={0.5} y={20}>
-          <button
-            disabled={loading}
-            onClick={createProductHandler}
-            className="group bg-primary md:hover:shadow-primary/30 relative inline-flex cursor-pointer items-center gap-2 overflow-hidden rounded-md px-6 py-3 font-semibold text-white transition-all duration-300 active:scale-[0.98] sm:px-8 sm:py-4 md:hover:shadow-xl"
-          >
-            <span className="relative z-10 text-sm md:text-xl">
-              {loading ? <BtnLoader /> : "Create Product"}
-            </span>
+        {mode === "create" ? (
+          <Motions classMotion="" delay={0.25} duration={0.5} y={20}>
+            <button
+              disabled={loading}
+              onClick={createProductHandler}
+              className="group bg-primary md:hover:shadow-primary/30 relative inline-flex cursor-pointer items-center gap-2 overflow-hidden rounded-md px-6 py-3 font-semibold text-white transition-all duration-300 active:scale-[0.98] sm:px-8 sm:py-4 md:hover:shadow-xl"
+            >
+              <span className="relative z-10 text-sm md:text-xl">
+                {loading ? <BtnLoader /> : "Create Product"}
+              </span>
 
-            {/* Hover shine effect */}
-            <span className="absolute inset-0 -translate-x-full bg-linear-to-r from-transparent via-white/20 to-transparent transition-transform duration-700 group-hover:translate-x-full" />
-          </button>
-        </Motions>
+              {/* Hover shine effect */}
+              <span className="absolute inset-0 -translate-x-full bg-linear-to-r from-transparent via-white/20 to-transparent transition-transform duration-700 group-hover:translate-x-full" />
+            </button>
+          </Motions>
+        ) : (
+          <Motions classMotion="" delay={0.25} duration={0.5} y={20}>
+            <button
+              disabled={loading}
+              onClick={updateProductHandler}
+              className="group bg-primary md:hover:shadow-primary/30 relative inline-flex cursor-pointer items-center gap-2 overflow-hidden rounded-md px-6 py-3 font-semibold text-white transition-all duration-300 active:scale-[0.98] sm:px-8 sm:py-4 md:hover:shadow-xl"
+            >
+              <span className="relative z-10 text-sm md:text-xl">
+                {loading ? <BtnLoader /> : "Update Product"}
+              </span>
+
+              {/* Hover shine effect */}
+              <span className="absolute inset-0 -translate-x-full bg-linear-to-r from-transparent via-white/20 to-transparent transition-transform duration-700 group-hover:translate-x-full" />
+            </button>
+          </Motions>
+        )}
       </div>
     </section>
   );
