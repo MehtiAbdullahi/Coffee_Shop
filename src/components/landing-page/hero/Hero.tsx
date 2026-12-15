@@ -1,10 +1,11 @@
 "use client";
 import React, { useEffect, useState } from "react";
 import Feature from "@/components/landing-page/feature-section/Feature";
-import { motion } from "framer-motion";
 import { useMediaQuery } from "@/hooks/useMediaQuery";
 import TechText from "@/components/ui/TechText";
 import { Motions } from "@/components/motions/Motions";
+import HelpWidget from "@/components/help/Help";
+import { heroFQ } from "@/components/help/HelpData";
 
 const Hero = () => {
   const [fontSize, setFontSize] = useState(200);
@@ -31,6 +32,7 @@ const Hero = () => {
 
   return (
     <>
+      <HelpWidget FAQ={heroFQ} size="lg" />
       <section
         id="home"
         className="relative z-0 flex w-full items-center bg-[url('/images/backgrounds/hero-bg.webp'),url('/images/backgrounds/hero-bg-pattern.webp')] bg-size-[cover,auto] bg-position-[center,right] bg-no-repeat max-sm:mt-12 sm:min-h-120 xl:min-h-200"
