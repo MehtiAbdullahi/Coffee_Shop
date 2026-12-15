@@ -33,3 +33,30 @@ export const getProducts = cache(async (): Promise<ProductsType[]> => {
 
   return products;
 });
+
+export const getProductById = cache(
+  async (productId: number): Promise<ProductsType | null> => {
+    const supabase = await createClient();
+
+    const { data, error } = await supabase
+      .from("coffee_shop_products")
+      .select("*")
+      .eq("id", productId)
+      .maybeSingle();
+
+    if (error) {
+      throw new Error(error.message);
+    }
+    if (!data) return null;
+
+    const toUrl = (path: string) =>
+      supabase.storage.from("coffee-shop-images").getPublicUrl(path).data
+        .publicUrl;
+
+    return {
+      ...data,
+      thumbnail: toUrl(data.thumbnail),
+      images: data.images.map(toUrl),
+    };
+  },
+);

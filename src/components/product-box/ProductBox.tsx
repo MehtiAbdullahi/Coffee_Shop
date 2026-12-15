@@ -15,6 +15,7 @@ type ProductBoxProps = {
   price?: string;
   rate?: number; // ۰ تا ۵
   edit?: boolean;
+  is_available: boolean;
 };
 
 const ProductBox = ({
@@ -24,6 +25,7 @@ const ProductBox = ({
   price = "$200",
   rate = 4,
   edit = false,
+  is_available,
 }: ProductBoxProps) => {
   return (
     <Motions y={20} duration={1} amount={0.3}>
@@ -79,12 +81,24 @@ const ProductBox = ({
                       Edit Product
                     </Link>
                   ) : (
-                    <button
-                      type="button"
-                      className="bg-primary cursor-pointer rounded-sm p-2 text-[12px] font-semibold text-nowrap text-white transition hover:brightness-110 active:scale-95 max-[460px]:hidden sm:text-sm md:px-4 md:py-2"
-                    >
-                      Add to cart
-                    </button>
+                    <>
+                      {is_available ? (
+                        <button
+                          type="button"
+                          className="bg-primary cursor-pointer rounded-sm p-2 text-[12px] font-semibold text-nowrap text-white transition hover:brightness-110 active:scale-95 max-[460px]:hidden sm:text-sm md:px-4 md:py-2"
+                        >
+                          Add to cart
+                        </button>
+                      ) : (
+                        <button
+                          disabled={true}
+                          type="button"
+                          className="bg-primary cursor-pointer rounded-sm p-2 text-[12px] font-semibold text-nowrap text-white transition hover:brightness-110 active:scale-95 max-[460px]:hidden sm:text-sm md:px-4 md:py-2"
+                        >
+                          Not Availabe
+                        </button>
+                      )}
+                    </>
                   )}
 
                   {edit ? (
