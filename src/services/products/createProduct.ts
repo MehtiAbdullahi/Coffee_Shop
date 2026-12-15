@@ -3,11 +3,8 @@ import { ProductsType } from "@/types/products";
 
 export const createProduct = async (product: Partial<ProductsType>) => {
   const {
-    id,
     title,
     description,
-    thumbnail,
-    images,
     price,
     rate,
     category,
@@ -16,12 +13,9 @@ export const createProduct = async (product: Partial<ProductsType>) => {
     SKU,
     more_information,
     stock,
-    is_available,
   } = product;
 
   const supabase = createClient();
-
-  const isAvailable = (product.stock ?? 0) > 0;
 
   const { data, error } = await supabase
     .from("coffee_shop_products")
@@ -32,8 +26,7 @@ export const createProduct = async (product: Partial<ProductsType>) => {
       rate,
       SKU,
       more_information,
-      stock: product.stock ?? 0,
-      is_available: isAvailable,
+      stock: stock ?? 0,
       brand,
       sub_category,
       category,
@@ -41,9 +34,7 @@ export const createProduct = async (product: Partial<ProductsType>) => {
     .select("id")
     .single();
 
-  if (error) {
-    throw new Error(error.message);
-  }
+  if (error) throw new Error(error.message);
 
   return data.id;
 };
