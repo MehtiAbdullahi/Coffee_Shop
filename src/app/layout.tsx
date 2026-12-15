@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
-import { GavencyFreeRegular, plusJakartaSans, poetsenOne } from "./fonts";
+import { AzarMehr, GavencyFreeRegular, plusJakartaSans, poetsenOne } from "./fonts";
 import { getSession } from "@/services/session";
 import Providers from "@/redux/Providers";
 import AuthProvider from "@/redux/AuthProvider";
@@ -32,7 +32,7 @@ export default async function RootLayout({ children }: LayoutProps<"/">) {
       className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
     >
       <body
-        className={`flex min-h-full flex-col ${plusJakartaSans.variable} ${GavencyFreeRegular.variable} ${poetsenOne.variable}`}
+        className={`flex min-h-full flex-col ${plusJakartaSans.variable} ${GavencyFreeRegular.variable} ${poetsenOne.variable} ${AzarMehr.variable}`}
       >
         <Providers>
           <AuthProvider initialUser={session}>

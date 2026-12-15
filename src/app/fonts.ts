@@ -27,6 +27,21 @@ export const plusJakartaSans = localFont({
   display: "swap",
 });
 
+export const AzarMehr = localFont({
+  src: [
+    {
+      path: "../assets/fonts/AzarMehr-Medium.woff2",
+      weight: "500",
+    },
+    {
+      path: "../assets/fonts/AzarMehr-Bold.woff2",
+      weight: "700",
+    },
+  ],
+  variable: "--font-azar-mehr",
+  display: "swap",
+});
+
 export const poetsenOne = localFont({
   src: "../assets/fonts/PoetsenOne-Regular.woff2",
   variable: "--font-poetsen-one",
