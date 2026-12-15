@@ -6,6 +6,7 @@ import { LuStar } from "react-icons/lu";
 
 import Link from "next/link";
 import { Motions } from "../motions/Motions";
+import DeleteProductButton from "./DeleteProductButton";
 
 type ProductBoxProps = {
   id: number;
@@ -86,18 +87,25 @@ const ProductBox = ({
                     </button>
                   )}
 
-                  <div className="flex basis-[35%] justify-between">
-                    {Array.from({ length: 5 }, (_, i) =>
-                      i < rate ? (
-                        <LuStar
-                          key={i}
-                          className="fill-[#eab308] text-[#eab308] w-3 h-3 sm:w-4 sm:h-4"
-                        />
-                      ) : (
-                        <LuStar key={i} className="text-[#eab308] w-3 h-3 sm:w-4 sm:h-4" />
-                      ),
-                    )}
-                  </div>
+                  {edit ? (
+                    <DeleteProductButton productId={id} />
+                  ) : (
+                    <div className="flex basis-[35%] justify-between">
+                      {Array.from({ length: 5 }, (_, i) =>
+                        i < rate ? (
+                          <LuStar
+                            key={i}
+                            className="h-3 w-3 fill-[#eab308] text-[#eab308] sm:h-4 sm:w-4"
+                          />
+                        ) : (
+                          <LuStar
+                            key={i}
+                            className="h-3 w-3 text-[#eab308] sm:h-4 sm:w-4"
+                          />
+                        ),
+                      )}
+                    </div>
+                  )}
                 </div>
               </div>
             </div>
