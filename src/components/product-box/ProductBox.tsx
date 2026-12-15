@@ -20,10 +20,10 @@ type ProductBoxProps = {
 
 const ProductBox = ({
   id,
-  thumbnail = "/images/products/coffee4.webp",
-  title = "Barista",
-  price = "$200",
-  rate = 4,
+  thumbnail,
+  title,
+  price,
+  rate = 0,
   edit = false,
   is_available,
 }: ProductBoxProps) => {

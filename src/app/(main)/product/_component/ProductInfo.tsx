@@ -5,9 +5,11 @@ import Accordion from "@/components/acordion/Acordion";
 import { Motions } from "@/components/motions/Motions";
 import { ProductsType } from "@/types/products";
 import RenderDescription from "@/components/rich-text-editor/RenderDescription";
+import { getProductByCategory } from "@/services/products/products";
 
-const ProductInfo = ({ data }: { data: ProductsType }) => {
+const ProductInfo = async ({ data }: { data: ProductsType }) => {
   const {
+    id,
     title,
     description,
     thumbnail,
@@ -16,9 +18,10 @@ const ProductInfo = ({ data }: { data: ProductsType }) => {
     SKU,
     more_information,
     is_available,
+    category,
   } = data;
 
-  console.log(images);
+  const relatedProducts = await getProductByCategory(category, id);
 
   return (
     <section className="container mx-auto my-12 px-6 lg:px-12">
@@ -110,12 +113,11 @@ const ProductInfo = ({ data }: { data: ProductsType }) => {
         </div>
       </div>
       <div className="pt-24 text-center">
-        <h3 className="mt-16 mb-12 text-3xl font-bold">Related Product</h3>
-        <div className="grid grid-cols-2 items-center justify-center xl:flex">
-          <ProductBox id={1} />
-          <ProductBox id={2} />
-          <ProductBox id={3} />
-          <ProductBox id={4} />
+        <h3 className="mt-16 text-3xl font-bold">Related Product</h3>
+        <div className="grid grid-cols-2 px-4 sm:mt-16 sm:grid-cols-2 sm:gap-6 sm:px-6 lg:mt-20 lg:grid-cols-3 xl:grid-cols-4">
+          {relatedProducts.map((p, i) => (
+            <ProductBox key={i} {...p} />
+          ))}
         </div>
       </div>
     </section>

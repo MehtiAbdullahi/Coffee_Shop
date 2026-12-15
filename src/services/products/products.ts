@@ -60,3 +60,42 @@ export const getProductById = cache(
     };
   },
 );
+
+export const getProductByCategory = cache(
+  async (categroy: string, currentId: number): Promise<ProductsType[]> => {
+    const supabase = await createClient();
+
+    const { data, error } = await supabase
+      .from("coffee_shop_products")
+      .select("*")
+      .eq("category", categroy)
+      .neq("id", currentId)
+      .limit(4);
+
+    if (error) {
+      throw new Error(error.message);
+    }
+
+    const products = (data ?? []).map((product) => {
+      const { data: thumbnailData } = supabase.storage
+        .from("coffee-shop-images")
+        .getPublicUrl(product.thumbnail);
+
+      const images = product.images.map((imgPaths: string) => {
+        const { data } = supabase.storage
+          .from("coffee-shop-images")
+          .getPublicUrl(imgPaths);
+
+        return data.publicUrl;
+      });
+
+      return {
+        ...product,
+        thumbnail: thumbnailData.publicUrl,
+        images: images,
+      };
+    });
+
+    return products;
+  },
+);
