@@ -2,6 +2,8 @@
 
 A responsive coffee shop e-commerce app with a Supabase backend and an admin panel for managing products. Built with Next.js, TypeScript and Tailwind CSS.
 
+> 🚧 This project is under active development. More features are coming soon.
+
 🔗 **[Live Demo](https://ma-coffee-shop.netlify.app/)**
 
 ![Coffee Shop home page](./public/images/readme/HomePage.png)
@@ -22,13 +24,13 @@ A responsive coffee shop e-commerce app with a Supabase backend and an admin pan
 
 ## 🛠️ Tech Stack
 
-| Area | Tools |
-|---|---|
-| Framework | Next.js 16 (App Router, Server Actions), React 19, TypeScript |
-| Styling & UI | Tailwind CSS 4, shadcn/ui, Motion, Swiper |
-| Backend | Supabase (Auth, Database, Storage) |
-| State & Forms | Redux Toolkit, React Hook Form, Zod |
-| Editor | Tiptap |
+| Area          | Tools                                                         |
+| ------------- | ------------------------------------------------------------- |
+| Framework     | Next.js 16 (App Router, Server Actions), React 19, TypeScript |
+| Styling & UI  | Tailwind CSS 4, shadcn/ui, Motion, Swiper                     |
+| Backend       | Supabase (Auth, Database, Storage)                            |
+| State & Forms | Redux Toolkit, React Hook Form, Zod                           |
+| Editor        | Tiptap                                                        |
 
 ## 🚀 Getting Started
 
